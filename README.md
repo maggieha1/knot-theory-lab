@@ -1,4 +1,4 @@
-# Knot Lab 3D · Pink & Purple · GitHub Pages
+# Knot Lab 3D · GitHub Pages
 
 This is the **GitHub Pages edition**. The site is static, self-contained and has no external dependencies. The entire course and 3D renderer live in `index.html`.
 
