@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf3ff">
+  <meta name="description" content="An interactive 3D, calculus-first introduction to knot theory, links, and a graph model of plasmid segregation. No installation required.">
+  <title>Knot Lab 3D | Pink & Purple Edition</title>
+  <meta name="application-name" content="Knot Lab 3D - GitHub Pages edition 2026-12-11">
+  <style>
+:root{--ink:#342249;--ink2:#5b4b70;--muted:#78678c;--teal:#7437b4;--teal-deep:#59258f;--coral:#e64b97;--gold:#b775db;--paper:#fffbff;--cream:#f7edff;--line:#e9daf4;--white:#fff;--shadow:0 16px 38px rgba(99,47,143,.085)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,select,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}a{color:var(--teal)}a:hover{text-decoration:none}:focus-visible{outline:3px solid var(--coral);outline-offset:3px}h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.17;letter-spacing:-.035em}h1{font-size:clamp(2.9rem,5vw,5rem);font-weight:760;margin:15px 0 25px}h1 em{font-weight:580;color:var(--teal);font-family:Georgia,"Times New Roman",serif}h2{font-size:clamp(1.5rem,2.4vw,2rem);margin:48px 0 15px}h3{font-size:1.2rem;margin:0 0 11px}p{margin-bottom:18px}sup,sub{line-height:0}small{font-size:.77rem}.skip-link{position:absolute;top:-100px;left:12px;z-index:100;padding:10px;background:#fff}.skip-link:focus{top:12px}.topbar{height:72px;display:flex;justify-content:space-between;align-items:center;padding:0 38px;border-bottom:1px solid var(--line);background:rgba(255,251,255,.94);position:sticky;top:0;z-index:30;backdrop-filter:blur(16px)}.brand{font-weight:900;letter-spacing:.18em;display:flex;align-items:center;gap:11px;font-size:1.17rem}.brand-light{font-weight:450;color:var(--teal)}.brand-mark{font-size:2.3rem;line-height:1;color:var(--teal);font-weight:400;letter-spacing:-.1em}.topbar-right{display:flex;align-items:center;gap:28px}.header-tag{color:var(--muted);font-size:.82rem}.save-tag{font-size:.73rem;color:var(--teal-deep);background:#f4e6fe;padding:7px 13px;border-radius:100px}.save-tag span{font-size:.6rem}.layout{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1600px;margin:auto;min-height:calc(100vh - 72px)}.sidebar{border-right:1px solid var(--line);padding:39px 22px 32px 29px;align-self:start;position:sticky;top:72px;height:calc(100vh - 72px);overflow-y:auto;scrollbar-width:thin}.course-caption,.eyebrow,.lab-kicker,.small-label,.quiz-label{font-size:.69rem;font-weight:850;letter-spacing:.135em;color:var(--teal)}.sidebar h2{font-size:1.64rem;margin:12px 0 13px}.sidebar h2 em{font-family:Georgia,serif;color:var(--teal);font-weight:500}.sidebar-intro{color:var(--muted);font-size:.87rem;line-height:1.6}.progress-panel{padding:17px;border:1px solid var(--line);background:#fff;border-radius:13px;margin:23px 0}.progress-line{display:flex;justify-content:space-between;font-size:.77rem}.progress-line strong:last-child{color:var(--teal)}.progress-track{height:6px;background:#f0e3fa;border-radius:9px;overflow:hidden;margin:13px 0 8px}.progress-track>div{height:100%;width:0;background:var(--teal);transition:width .3s}.progress-panel small{color:var(--muted);line-height:1.4;display:block}.nav-list{display:flex;flex-direction:column;gap:3px}.nav-item{border-radius:10px;padding:11px 10px;display:flex;gap:10px;align-items:center;text-decoration:none;font-size:.87rem;color:var(--ink2);font-weight:600}.nav-item:hover{background:#f5eafe}.nav-item.active{background:var(--ink);color:#fff}.nav-num{font-size:.72rem;width:24px;flex:none;color:var(--teal);font-weight:800}.nav-item.active .nav-num{color:#efb6e9}.nav-check{margin-left:auto;display:none;color:var(--teal)}.nav-check.done{display:inline}.nav-item.active .nav-check{color:#f9d4f1}.sidebar-foot{font-size:.76rem;line-height:1.7;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;margin-top:22px}.tiny-star{color:var(--coral);font-size:1.1rem;margin-right:6px}main{min-width:0;padding:50px clamp(24px,5.1vw,88px) 20px;max-width:1260px;width:100%}.lesson{animation:appear .3s ease both}.lesson[hidden]{display:none!important}@keyframes appear{from{opacity:.2;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}.eyebrow{margin-bottom:24px}.eyebrow span{color:var(--coral);font-size:1rem;margin:0 9px}.lead{font-size:clamp(1.08rem,1.7vw,1.29rem);color:var(--ink2);max-width:740px;line-height:1.63;margin-bottom:25px}.lesson>p,.lesson>h2,.lesson>.math-note,.lesson>.notice{max-width:920px}.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(260px,.92fr);align-items:center;gap:30px}.hero-grid h1{font-size:clamp(3.4rem,6vw,5.4rem)}.hero-grid p:not(.lead){color:var(--ink2)}.hero-art{background:radial-gradient(ellipse at center,#fae9fb 2%,#f8edff 65%,transparent 73%);min-width:0;position:relative;padding:15px}.hero-art svg{display:block;width:100%}.hero-art-label{position:absolute;bottom:10px;left:15px;right:15px;color:var(--muted);font-size:.72rem;text-align:center}.btn{border:1px solid var(--line);border-radius:9px;padding:11px 17px;font-size:.84rem;font-weight:750;line-height:1.35;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:var(--ink)}.btn:hover{background:#f5e9fc}.btn.primary{background:var(--teal);border-color:var(--teal);color:white}.btn.primary:hover{background:var(--teal-deep)}.btn.subtle{background:#fff}.stat-row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:47px 0 50px;padding:23px 0;gap:20px}.stat-row>div{display:flex;flex-direction:column}.stat-row strong{font-size:1.6rem;line-height:1.1;letter-spacing:-.05em;color:var(--teal)}.stat-row span{font-size:.78rem;color:var(--muted)}.notice{padding:19px 22px;background:#f8edff;border-left:4px solid var(--teal);border-radius:4px 12px 12px 4px;color:var(--ink2);margin:24px 0 30px}.notice strong{color:var(--ink)}.two-col,.three-col{display:grid;gap:15px;margin:24px 0}.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}.three-col{grid-template-columns:repeat(3,minmax(0,1fr))}.info-card{background:#fff;border:1px solid var(--line);padding:27px;border-radius:14px;box-shadow:var(--shadow)}.info-card p{font-size:.9rem;color:var(--ink2);line-height:1.65;margin-bottom:0}.info-card h3{margin-top:5px}.info-card.compact{padding:20px}.info-card.compact strong{font-size:1.04rem}.info-card.compact h3{font-size:1.05rem}.card-icon{color:var(--teal);font-size:2rem;line-height:1}.definition{background:var(--ink);color:#fff6fd;border-radius:16px;padding:28px 31px;margin:27px 0 39px;box-shadow:0 12px 24px rgba(83,41,133,.09)}.definition>span{display:block;color:#f4cfef;font-size:.68rem;font-weight:800;letter-spacing:.16em;margin-bottom:13px}.definition p{margin:0 0 12px;line-height:1.8}.definition p:last-child{margin-bottom:0}.definition small{display:block;color:#e0c6ed;line-height:1.6}.definition .formula{color:#fff;border-color:#be93dc;background:#643d8a}.formula{font-family:Georgia,serif;font-size:1.55rem;text-align:center;letter-spacing:.005em;padding:18px;border:1px solid var(--line);background:#fff;border-radius:9px;margin:16px 0 19px;overflow-x:auto}.formula.smaller{font-size:1.25rem;padding:18px 8px;line-height:1.7}.lab{border:1px solid #ead8f6;border-radius:17px;overflow:hidden;background:white;margin:27px 0 38px;box-shadow:var(--shadow)}.lab-head{padding:21px 26px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px}.lab-head h3{font-size:1.16rem;margin:5px 0 0}.live-tag{font-size:.64rem;letter-spacing:.065em;color:var(--teal);font-weight:800;background:#f5e8ff;padding:6px 10px;border-radius:20px;white-space:nowrap}.lab-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(210px,.88fr)}.lab-grid>div:first-child{padding:23px 24px;min-width:0}.lab-grid>div:last-child{border-left:1px solid var(--line)}.segmented{display:inline-flex;max-width:100%;background:#edf3ee;padding:4px;gap:3px;border-radius:10px;flex-wrap:wrap}.seg{border:0;background:transparent;border-radius:7px;padding:9px 11px;color:var(--ink2);font-size:.79rem;font-weight:780}.seg:hover{background:#edddf8}.seg.active{color:var(--teal-deep);background:#fff;box-shadow:0 2px 7px rgba(83,41,133,.09)}.diagram-box{height:330px;background:#fff9ff;border:1px solid #efdef8;border-radius:13px;margin-top:16px;display:flex;align-items:center;justify-content:center;overflow:hidden}.diagram-box svg{height:100%;width:100%;max-width:500px;display:block}.diagram-caption{font-size:.76rem;color:var(--muted);line-height:1.56;margin:11px 0 0}.lab-results{background:#f9f1ff;padding:28px;min-width:0}.lab-results h3{font-size:1.5rem;margin:14px 0 17px}.lab-results p{color:var(--ink2);font-size:.9rem;line-height:1.65}.metric{display:flex;justify-content:space-between;align-items:baseline;gap:15px;border-bottom:1px solid #e8d7f5;padding:12px 0}.metric span{font-size:.78rem;color:var(--muted)}.metric strong{font-size:1.5rem;font-variant-numeric:tabular-nums;color:var(--teal)}.tip{margin-top:18px;background:#fff;border:1px solid var(--line);padding:16px;border-radius:10px;font-size:.79rem;line-height:1.65;color:var(--ink2)}.tip strong{color:var(--ink)}.math-note{background:#fff5fa;border:1px solid #f4dce9;border-radius:13px;padding:21px 25px;margin:25px 0 31px;color:var(--ink2);font-size:.94rem}.math-note p:last-child{margin-bottom:0}.quiz{border-radius:15px;border:1px solid #eadcf4;background:#fff;padding:26px;margin:45px 0}.quiz-label{color:var(--coral)}.quiz h3{font-size:1.15rem;margin:11px 0 20px}.quiz-options{display:grid;gap:9px}.quiz-options button{background:#fffaff;border:1px solid var(--line);text-align:left;border-radius:9px;padding:13px 17px;color:var(--ink2);font-size:.89rem;font-weight:600}.quiz-options button:hover{border-color:var(--teal)}.quiz-options button.correct{background:#f0e0ff;border-color:#bb8adc;color:#572e7e}.quiz-options button.incorrect{background:#fff0f7;border-color:#ea9ac5;color:#9e346a}.quiz-feedback{font-size:.86rem;margin:12px 0 0;color:var(--ink2)}.quiz-feedback:empty{display:none}.control-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.control-buttons button:not(.btn){background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 11px;color:var(--ink);font-weight:700;font-size:.82rem}.control-buttons button:not(.btn):hover{border-color:var(--teal)}.formula-lg{font-family:Georgia,serif;color:var(--teal);font-size:1.45rem;margin:18px 0}.reading-prompt{margin-top:21px}.move-tabs{margin:22px 25px 0}.move-compare{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);align-items:center;gap:12px;padding:15px 25px}.move-compare .small-label{display:block;text-align:center}.move-diagram{height:280px;border:1px solid var(--line);background:#f9fbf8;border-radius:12px;margin-top:9px;overflow:hidden}.move-diagram svg{width:100%;height:100%}.move-arrow{font-size:1.95rem;text-align:center;color:var(--teal)}.move-description{padding:8px 29px 28px}.move-description h3{margin-top:10px}.move-description p{font-size:.89rem;color:var(--ink2);margin-bottom:8px}.math-accent{font-family:Georgia,serif;color:var(--teal)!important;font-size:1.05rem!important}.coloring-layout{display:grid;grid-template-columns:1.05fr .95fr}.coloring-layout>div:first-child{padding:24px}.coloring-layout .lab-results{border-left:1px solid var(--line)}.color-arcs{display:grid;gap:10px;margin-top:16px}.arc-card{display:grid;grid-template-columns:62px minmax(60px,1fr) 145px;gap:12px;align-items:center;background:#fffbff;padding:11px;border:1px solid var(--line);border-radius:10px}.arc-line{border-top:9px solid var(--coral);border-radius:6px}.arc-card label{font-weight:750;font-size:.91rem}.arc-card select,.model-controls select,.edge-editor select{border:1px solid var(--line);border-radius:7px;padding:8px;background:#fff;color:var(--ink);max-width:100%;font-size:.8rem}.equation-list{font-family:Georgia,serif;font-size:1.06rem;display:grid;gap:9px;margin:14px 0}.equation-list>div{padding:9px 11px;border:1px solid var(--line);background:#fff;border-radius:7px}.equation-list .passing{border-color:#c094e5;background:#f8edff}.equation-list .failing{border-color:#eab1cd;background:#fff0f7}.biology-steps{margin:38px 0;display:grid;gap:10px}.bio-step{display:grid;grid-template-columns:72px 1fr;gap:12px;border-bottom:1px solid var(--line);padding:15px 10px}.bio-step>span{color:var(--teal);font:2rem Georgia,serif}.bio-step h3{margin:4px 0}.bio-step p{font-size:.95rem;color:var(--ink2);max-width:720px}.bio-comparison{display:grid;grid-template-columns:1fr 1fr;padding:22px;gap:15px}.bio-comparison>div{border:1px solid var(--line);border-radius:12px;padding:25px;background:#f9fbf8}.bio-comparison h3{margin:18px 0 8px}.bio-comparison p{font-size:.84rem;color:var(--ink2)}.bio-comparison strong{font-size:.82rem;color:var(--teal)}.mini-circles{display:flex;justify-content:center;font:5rem Georgia,serif;line-height:.8;gap:9px;color:var(--teal)}.mini-circles span:nth-child(2){color:var(--coral)}.mini-circles.linked span:nth-child(2){margin-left:-37px}.model-controls{padding:20px 25px 0;display:flex;gap:13px;flex-wrap:wrap}.model-controls label{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.81rem;font-weight:750}.model-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;padding:20px 25px 27px}.graph-board{height:310px;background:#fcf6ff;border:1px solid var(--line);border-radius:13px;overflow:hidden}.graph-board svg{width:100%;height:100%}.edge-editor{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:15px 0}.edge-editor label,.edge-editor span{font-size:.78rem;color:var(--muted)}.edge-editor select{width:56px}.edge-editor button{font-size:.75rem;padding:9px 12px}.edge-list{display:flex;gap:6px;flex-wrap:wrap;min-height:34px}.edge-list button{background:#f4e9fb;border:1px solid #e8d5f1;color:var(--ink);font-size:.74rem;padding:5px 10px;border-radius:25px}.edge-list button:hover{border-color:var(--coral);background:#ffedf7}.edge-list .no-edges{font-size:.79rem;color:var(--muted)}.edge-warning{color:#a03e79;font-size:.76rem;min-height:16px;margin:7px 0 0}.slider-header{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.83rem}.slider-header strong:last-child{font-size:1.17rem;color:var(--teal)}input[type=range]{width:100%;accent-color:var(--teal);margin:14px 0 3px;cursor:pointer}.range-ends{display:flex;justify-content:space-between;font-size:.71rem;color:var(--muted)}.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:21px 0}.result-box{border:1px solid var(--line);background:#f9fbf8;border-radius:11px;padding:17px}.result-box span{font-size:.71rem;line-height:1.36;color:var(--muted);display:block;min-height:30px}.result-box strong{display:block;font-size:1.6rem;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin-top:6px}.result-box.accent{background:#f4e9ff;border-color:#e6d4f3}.result-box.accent strong{color:var(--teal)}.model-insight{border-left:3px solid var(--gold);background:#fff2f9;padding:12px 16px;font-size:.79rem;line-height:1.65;color:var(--ink2);border-radius:4px}.divider-inner{border-top:1px solid var(--line);margin:0 25px}.simulation-header{display:flex;gap:20px;justify-content:space-between;align-items:center;padding:24px 25px 6px}.simulation-header h3{font-size:1.15rem}.simulation-header p{font-size:.84rem;color:var(--muted);max-width:530px;line-height:1.65;margin-bottom:0}.simulation-header button{white-space:nowrap}.comparison-chart{padding:10px 25px;display:grid;gap:13px}.comparison-chart>div{display:grid;grid-template-columns:minmax(130px,1fr) 1.7fr 95px;align-items:center;gap:12px}.comparison-chart span{font-size:.78rem;color:var(--ink2)}.comparison-chart strong{font-size:.85rem;font-variant-numeric:tabular-nums;text-align:right}.bar-track{height:15px;background:#edf3ee;border-radius:10px;overflow:hidden}.bar{height:100%;width:0;transition:width .25s;border-radius:10px}.bar.exact{background:var(--teal)}.bar.simulated{background:var(--coral)}#sim-status{margin:5px 25px 16px}.model-actions{display:flex;gap:10px;flex-wrap:wrap;padding:0 25px 27px}.generation-card{border:1px solid var(--line);background:white;border-radius:13px;padding:23px 27px;max-width:890px;margin-bottom:28px}.generation-card label{font-size:.87rem}.generation-card label strong{color:var(--teal)}#generation-plot svg{height:auto;width:100%;max-height:235px}#generation-result{color:var(--ink2);font-size:.85rem;margin:10px 0 0}.research-feature{background:var(--ink);color:#fcf4ff;padding:27px;display:grid;grid-template-columns:55px 1fr;gap:17px;border-radius:15px;margin:35px 0}.research-icon{color:#c395ed;font:2.6rem Georgia,serif}.research-feature h2{font-size:1.52rem;margin:10px 0 15px}.research-feature p{color:#b29ac6;font-size:.92rem}.research-feature p:last-child{margin-bottom:0}.research-feature .lab-kicker{color:#d4a2ee}.research-tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.research-track{padding:22px;background:#fff;border:1px solid var(--line);border-radius:13px}.research-track>span{color:var(--teal);font-size:.65rem;font-weight:800;letter-spacing:.1em}.research-track h3{font-size:1.15rem;margin-top:10px}.research-track p{font-size:.84rem;color:var(--ink2)}.research-track .formula{font-size:1.06rem}.research-steps{margin:28px 0;display:grid;gap:10px}.research-steps>div{display:grid;grid-template-columns:45px 1fr;gap:12px;align-items:start;border-bottom:1px solid var(--line);padding:12px 0}.research-steps>div>span{display:grid;place-items:center;width:32px;height:32px;background:#f2e5fb;color:var(--teal);border-radius:50%;font-weight:900}.research-steps p{font-size:.9rem;margin:0;color:var(--ink2)}.research-steps p strong{color:var(--ink)}.glossary{display:grid;grid-template-columns:1fr 1fr;gap:12px}.glossary>div{display:flex;flex-direction:column;gap:4px;background:white;border:1px solid var(--line);border-radius:9px;padding:15px 18px}.glossary strong{font-size:.91rem}.glossary span{font-size:.83rem;color:var(--ink2)}.source-intro{font-size:.89rem;color:var(--ink2)}.sources{display:grid;gap:8px}.sources a{display:flex;justify-content:space-between;gap:14px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 15px;font-size:.85rem;font-weight:650}.sources a:hover{border-color:var(--teal);background:#fbf6ff}.lesson-footer{border-top:1px solid var(--line);padding:26px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:30px}.lesson-footer span{font-size:.79rem;color:var(--muted)}.site-footer{font-size:.72rem;color:var(--muted);padding:15px 0 38px;line-height:1.8}.text-btn{border:0;padding:0;background:transparent;text-decoration:underline;color:var(--teal);font-size:inherit;margin-left:12px}
+@media(max-width:1150px){.layout{grid-template-columns:240px minmax(0,1fr)}.sidebar{padding:29px 13px}.sidebar h2{font-size:1.45rem}.hero-grid{grid-template-columns:1fr .76fr}.lab-grid,.coloring-layout{grid-template-columns:1fr}.lab-grid>div:last-child,.coloring-layout .lab-results{border-left:0;border-top:1px solid var(--line)}.lab-grid>.lab-results{padding:22px 25px}.model-grid{grid-template-columns:1fr 1fr}.research-tracks{grid-template-columns:1fr}.research-track .formula{max-width:350px}}
+@media(max-width:760px){.topbar{height:61px;padding:0 18px}.brand{font-size:1rem}.brand-mark{font-size:1.8rem}.header-tag{display:none}.save-tag{font-size:.63rem;padding:6px 9px}.layout{display:block}.sidebar{position:relative;top:auto;height:auto;max-height:none;overflow:visible;border-right:0;border-bottom:1px solid var(--line);padding:18px}.sidebar h2,.sidebar-intro,.course-caption,.sidebar-foot{display:none}.progress-panel{margin:0 0 11px;padding:12px}.nav-list{flex-direction:row;overflow-x:auto;scrollbar-width:thin;padding-bottom:7px}.nav-item{white-space:nowrap;background:#f9f0ff;padding:8px 10px;font-size:.76rem}.nav-num{width:auto}.nav-check{margin-left:3px}main{padding:28px 18px 15px}h1{font-size:3.05rem}.hero-grid{grid-template-columns:1fr}.hero-art{max-width:330px;margin:auto}.hero-art-label{position:relative;bottom:auto}.stat-row{margin:22px 0;gap:10px}.stat-row strong{font-size:1.4rem}.stat-row span{font-size:.68rem}.two-col,.three-col,.bio-comparison,.glossary,.model-grid{grid-template-columns:1fr}.diagram-box{height:290px}.move-compare{gap:7px;padding:15px 12px;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}.move-diagram{height:210px}.move-arrow{font-size:1.3rem}.model-grid{gap:12px}.simulation-header{flex-direction:column;align-items:flex-start}.comparison-chart>div{grid-template-columns:1fr 60px;gap:5px}.comparison-chart span{grid-column:1 / 3}.research-feature{grid-template-columns:1fr}.research-icon{display:none}.lesson-footer .btn{font-size:.75rem;padding:9px}.lesson-footer span{font-size:.67rem}.definition{padding:22px}.info-card{padding:20px}}
+@media(max-width:420px){.save-tag{display:none}.hero-grid h1{font-size:3.4rem}.arc-card{grid-template-columns:40px 1fr 125px;gap:7px}.arc-card select{font-size:.72rem}.seg{padding:8px;font-size:.73rem}.lab-head{padding:16px}.live-tag{font-size:.55rem}.lab-grid>div:first-child{padding:16px}.result-box{padding:12px}.result-box strong{font-size:1.3rem}.model-controls{padding:16px}.model-grid{padding:14px}.simulation-header{padding:15px}.comparison-chart{padding:12px}.model-actions{padding:10px 14px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+
+/* Pink & purple light theme: accessible, non-dark reading surfaces. */
+body{background:radial-gradient(circle at 91% 9%,rgba(240,187,240,.19),transparent 30%),radial-gradient(circle at 8% 42%,rgba(194,160,247,.12),transparent 37%),var(--paper)}
+.topbar{box-shadow:0 3px 20px rgba(106,49,156,.04)}
+.brand-mark{color:#de4fa2}.brand-light{color:#9755d2}
+.sidebar{background:linear-gradient(178deg,rgba(249,237,255,.64),rgba(255,250,255,.32) 70%)}
+.progress-panel,.info-card,.quiz{box-shadow:0 10px 34px rgba(117,64,163,.055)}
+.nav-item.active{background:linear-gradient(112deg,#7540b6,#9c4bc6);color:#fff;box-shadow:0 7px 17px rgba(119,53,176,.16)}
+.nav-item.active .nav-num,.nav-item.active .nav-check{color:#fff0fa}
+.btn.primary{background:linear-gradient(105deg,#7940bc,#9d4ac8);border-color:#7940bc;box-shadow:0 5px 12px rgba(111,41,156,.14)}
+.btn.primary:hover{background:linear-gradient(105deg,#612b9e,#8234ae)}
+.hero-art{background:radial-gradient(ellipse at 49% 50%,#fae5fa 5%,#f1e8ff 60%,transparent 77%)}
+.definition{background:linear-gradient(115deg,#f5e8ff,#fff0fa);border:1px solid #e5cbf6;color:var(--ink);box-shadow:0 12px 28px rgba(135,78,176,.075)}
+.definition>span{color:#8341b7}.definition small{color:#655272}.definition .formula{background:#fffafb;color:var(--ink);border-color:#e5d0f1}
+.research-feature{background:linear-gradient(119deg,#f4e5ff,#ffeff9);border:1px solid #e6cff6;color:var(--ink)}
+.research-feature p{color:var(--ink2)}.research-feature .lab-kicker,.research-icon{color:#9341bd}
+.k3-anchor-head span{color:#8542ae}
+.lab,.k3-shell{box-shadow:0 18px 44px rgba(110,63,153,.07)}
+input[type=range]{accent-color:#9b49cc}
+::selection{background:#f8c9ea;color:#46245f}
+
+</style>
+  <style>
+/* 3D Knot Studio. All geometry is generated and rendered locally using WebGL. */
+.k3-anchor{margin:25px 0 38px}.k3-anchor-head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:0 0 12px}.k3-anchor-head h2{margin:0;font-size:clamp(1.36rem,2.1vw,1.75rem)}.k3-anchor-head span{letter-spacing:.11em;font-size:.69rem;color:#8645b8;font-weight:850}.k3-anchor-description{color:var(--ink2);font-size:.92rem;margin:0 0 15px}.k3-shell{border-radius:18px;overflow:hidden;border:1px solid #e5d0f1;box-shadow:0 20px 47px rgba(98,46,148,.10);background:#fff}.k3-toolbar{padding:14px 18px;background:#f8ecff;border-bottom:1px solid #ebd7f7;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}.k3-toolbar label{display:flex;gap:10px;align-items:center;font-size:.81rem;font-weight:750;color:#5c3b79}.k3-toolbar select{background:#fff;border:1px solid #dec4ee;border-radius:8px;padding:9px 31px 9px 11px;font-size:.81rem;color:#382052;max-width:100%;min-width:190px}.k3-toolbar-label{display:flex;align-items:center;gap:9px;font-size:.69rem;letter-spacing:.09em;color:#6b38a2;font-weight:850}.k3-toolbar-dot{width:9px;height:9px;border-radius:50%;background:#df59aa;box-shadow:0 0 0 4px #fbe2f4}.k3-main{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(235px,.84fr)}.k3-stage{position:relative;overflow:hidden;min-height:420px;background:radial-gradient(ellipse at 54% 24%,#fff4fa 0%,#f6eaff 56%,#eadcff 100%)}.k3-stage canvas.k3-canvas{display:block;width:100%;height:430px;touch-action:none;cursor:grab;outline:none}.k3-stage canvas.k3-canvas:active{cursor:grabbing}.k3-stage canvas.k3-canvas:focus-visible{outline:3px solid #eb64b3;outline-offset:-4px}.k3-gradient{position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 75%,rgba(133,72,176,.055) 100%)}.k3-viewport-head{position:absolute;left:17px;top:16px;right:16px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start;pointer-events:none}.k3-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid #e3c2f3;background:rgba(255,251,255,.86);color:#593773;border-radius:24px;padding:6px 10px;font-size:.68rem;font-weight:700;letter-spacing:.02em;max-width:100%}.k3-chip.bright{border-color:#e0bfef;color:#7542b0}.k3-viewport-bottom{position:absolute;bottom:15px;left:17px;right:17px;pointer-events:none;color:#5e487a;display:flex;justify-content:space-between;gap:9px;align-items:flex-end;font-size:.69rem;line-height:1.5}.k3-viewport-bottom span{max-width:75%}.k3-viewport-bottom strong{font-weight:700;color:#fff}.k3-mini{position:absolute;right:12px;bottom:52px;width:190px;height:147px;background:#fdf6ff;box-shadow:0 8px 20px #7d4ca03d;border:2px solid #fffaff;border-radius:12px;overflow:hidden;display:none}.k3-mini.visible{display:block}.k3-mini canvas{width:100%;height:100%;display:block}.k3-mini span{position:absolute;left:5px;right:5px;bottom:5px;background:#fffaf9e6;color:#4d3069;border-radius:5px;text-align:center;font-size:.61rem;padding:2px}.k3-interact{background:linear-gradient(150deg,#fff6fe,#f4e7ff);border-left:1px solid #d8e8df;padding:23px;min-width:0}.k3-interact h3{font-size:1.42rem;margin:8px 0 11px;color:var(--ink)}.k3-interact p{font-size:.86rem;line-height:1.66;color:#634e7c;margin-bottom:12px}.k3-edu{padding:14px 15px;background:#fff;border:1px solid #e8d4f6;border-radius:11px;font-size:.83rem;line-height:1.6;color:#4f3872;margin:13px 0}.k3-readout{font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:11px 0}.k3-readout strong{color:#7938ae;font-size:1.55rem;letter-spacing:-.05em}.k3-readout span{color:#826c91;font-size:.73rem}.k3-lesson-msg{border-left:3px solid #e4579f;padding:7px 0 7px 11px;margin-top:15px!important;font-size:.77rem!important}.k3-scene-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 17px}.k3-scene-tabs button{border:1px solid #e0c7ef;background:#fff;padding:7px 10px;border-radius:17px;color:#523673;font-size:.71rem;font-weight:750}.k3-scene-tabs button[aria-pressed="true"]{background:#843db9;border-color:#843db9;color:#fff}.k3-controlpanel{border-top:1px solid #e5d0f4;padding-top:13px}.k3-ctx-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 12px}.k3-ctx-row>label{font-size:.78rem;font-weight:700;color:#523976}.k3-ctx-row input[type=range]{width:100%;accent-color:#9553cb;min-width:0}.k3-ctx-row .k3-action{background:#fff;border:1px solid #dec2f0;padding:8px 10px;border-radius:8px;font-size:.74rem;font-weight:750;color:#7240a3}.k3-ctx-row .k3-action:hover{background:#f3e0fb}.k3-ctx-row select{max-width:100%;background:#fff;border:1px solid #e8d3f3;border-radius:7px;padding:7px;font-size:.78rem}.k3-minihelp{font-size:.72rem!important;color:#7e6a8f!important;margin:6px 0!important}.k3-actions{display:flex;gap:7px;flex-wrap:wrap;padding:12px 15px;border-top:1px solid #edddf7;background:#fff8fe}.k3-actions button{border:1px solid #e7d4f2;border-radius:8px;color:#5a4079;background:#fff;font-size:.73rem;font-weight:750;padding:8px 11px}.k3-actions button[aria-pressed="true"]{background:#f1e2fc;color:#67309d;border-color:#ba8bde}.k3-actions button:hover{background:#f4e6fc}.k3-actions button:focus-visible,.k3-scene-tabs button:focus-visible,.k3-ctx-row button:focus-visible{outline:3px solid #ed75b9}.k3-sr{position:absolute;clip:rect(0,0,0,0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}.k3-fallback{display:none;color:#523677;text-align:center;padding:10px 20px;font-size:.8rem}.k3-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}.k3-legend span{display:inline-flex;align-items:center;gap:5px;font-size:.68rem;color:#766089}.k3-legend i{display:inline-block;width:9px;height:9px;border-radius:50%}.k3-visittext{font-size:.75rem;color:#775e89}
+@media(max-width:1100px){.k3-main{grid-template-columns:minmax(0,1.35fr) minmax(210px,.9fr)}.k3-interact{padding:18px}.k3-stage canvas.k3-canvas{height:400px}.k3-stage{min-height:400px}}
+@media(max-width:800px){.k3-main{grid-template-columns:1fr}.k3-interact{border-left:0;border-top:1px solid #d8e8df}.k3-interact h3{font-size:1.28rem}.k3-stage canvas.k3-canvas{height:390px}.k3-stage{min-height:390px}.k3-toolbar{padding:12px}.k3-viewport-bottom{font-size:.64rem}}
+@media(max-width:480px){.k3-toolbar select{min-width:155px}.k3-toolbar-label{font-size:.62rem}.k3-stage canvas.k3-canvas{height:315px}.k3-stage{min-height:315px}.k3-mini{width:135px;height:108px;right:7px;bottom:44px}.k3-viewport-head{top:9px;left:10px}.k3-viewport-bottom{left:10px;bottom:8px}.k3-actions{padding:10px}.k3-actions button{font-size:.69rem;padding:7px 9px}.k3-interact{padding:15px}}
+@media(prefers-reduced-motion:reduce){.k3-shell *{transition:none!important}}
+
+
+/* Cotton-candy viewport: the canvas is transparent so the gradient shines through. */
+.k3-stage{background:radial-gradient(ellipse at 55% 22%,#fff7fd 0%,#f7edff 53%,#eedfff 100%)}
+.k3-stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#bd92dc 0.8px,transparent 0.8px);background-size:25px 25px;opacity:.18;pointer-events:none}
+.k3-stage canvas.k3-canvas{position:relative;z-index:1}
+.k3-gradient{z-index:2}
+.k3-viewport-head,.k3-viewport-bottom,.k3-mini{z-index:3}
+.k3-chip{background:rgba(255,251,255,.87);border:1px solid #e4c8f6;color:#593770;box-shadow:0 3px 10px rgba(119,63,164,.08)}
+.k3-chip.bright{color:#7c389f;border-color:#dcaeea}
+.k3-viewport-bottom{color:#634d7e}.k3-viewport-bottom strong{color:#6d34a1}
+.k3-toolbar{background:linear-gradient(108deg,#f9edff,#fff2f9)}
+.k3-interact{background:linear-gradient(160deg,#fffaff,#f8edff);border-left-color:#ead5f7}
+.k3-edu{background:#fff;border-color:#ecd8f5}
+.k3-scene-tabs button[aria-pressed=true]{background:#8443b6;border-color:#8443b6;color:#fff}
+.k3-actions button[aria-pressed=true]{background:#f3dcff;color:#62248c;border-color:#ca9be4}
+.k3-fallback{color:#60427e}
+
+</style>
+  
+  
+  <script>
+  window.addEventListener('error', function (event) {
+    var panel = document.getElementById('knotlab-site-error');
+    if (panel) {
+      panel.hidden = false;
+      var note = document.getElementById('knotlab-site-error-text');
+      if (note) note.textContent = event.message || 'An unexpected JavaScript error occurred.';
+    }
+  });
+  window.addEventListener('unhandledrejection', function (event) {
+    var panel = document.getElementById('knotlab-site-error');
+    if (panel) {
+      panel.hidden = false;
+      var note = document.getElementById('knotlab-site-error-text');
+      if (note) note.textContent = String(event.reason || 'An unexpected JavaScript error occurred.');
+    }
+  });
+  </script>
+</head>
+<body>
+<noscript><div style="padding:1rem 2rem;background:#fce9f9;color:#542a6a;">Knot Lab requires JavaScript. Please enable it to use the interactive 3D lessons.</div></noscript>
+<div id="knotlab-site-error" hidden role="alert" style="position:relative;z-index:50;padding:15px 22px;background:#fff0f4;border-bottom:2px solid #d84d9d;color:#592d66;font:14px/1.5 system-ui,sans-serif;">
+<strong>Knot Lab encountered a browser error.</strong> <span id="knotlab-site-error-text"></span>
+<a href="./diagnostics.html" style="margin-left:8px;font-weight:700;">Open the diagnostic check</a>
+</div>
+
+  <a class="skip-link" href="#lesson-content">Skip to lesson</a>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">∞</span><span>KNOT<span class="brand-light">LAB</span></span></div>
+    <div class="topbar-right"><span class="header-tag">A mathematical biology learning studio</span><span class="save-tag"><span aria-hidden="true">●</span> Progress saved on this device</span></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="course-caption">INTERACTIVE SHORT COURSE</div>
+      <h2>From loops to<br><em>living cells.</em></h2>
+      <p class="sidebar-intro">Knot theory from scratch, then your first mathematical model of plasmid inheritance.</p>
+      <div class="progress-panel"><div class="progress-line"><strong>Your progress</strong><strong id="progress-count">0 / 8</strong></div><div class="progress-track"><div id="progress-fill"></div></div><small>Finish each checkpoint to earn a module check.</small></div>
+      <nav aria-label="Course modules" class="nav-list">
+        <a href="#welcome" class="nav-item" data-nav="welcome"><span class="nav-num">↗</span><span>Start here</span></a>
+        <a href="#knots" class="nav-item" data-nav="knots"><span class="nav-num">01</span><span>What is a knot?</span><span class="nav-check" data-check="knots">✓</span></a>
+        <a href="#crossings" class="nav-item" data-nav="crossings"><span class="nav-num">02</span><span>Crossings & braids</span><span class="nav-check" data-check="crossings">✓</span></a>
+        <a href="#moves" class="nav-item" data-nav="moves"><span class="nav-num">03</span><span>Reidemeister moves</span><span class="nav-check" data-check="moves">✓</span></a>
+        <a href="#coloring" class="nav-item" data-nav="coloring"><span class="nav-num">04</span><span>Coloring invariants</span><span class="nav-check" data-check="coloring">✓</span></a>
+        <a href="#linking" class="nav-item" data-nav="linking"><span class="nav-num">05</span><span>Linking number</span><span class="nav-check" data-check="linking">✓</span></a>
+        <a href="#biology" class="nav-item" data-nav="biology"><span class="nav-num">06</span><span>DNA & plasmids</span><span class="nav-check" data-check="biology">✓</span></a>
+        <a href="#model" class="nav-item" data-nav="model"><span class="nav-num">07</span><span>Plasmid loss model</span><span class="nav-check" data-check="model">✓</span></a>
+        <a href="#research" class="nav-item" data-nav="research"><span class="nav-num">08</span><span>Your research project</span><span class="nav-check" data-check="research">✓</span></a>
+      </nav>
+      <div class="sidebar-foot"><span class="tiny-star">✳</span> Calculus is enough to begin.<br>We'll introduce new mathematics as needed.</div>
+    </aside>
+    <main id="lesson-content" tabindex="-1">
+      <section class="lesson" id="welcome" aria-labelledby="welcome-title">
+        <div class="eyebrow">WELCOME TO KNOT LAB <span>✳</span> 8 MODULES</div>
+        <div class="hero-grid">
+          <div><h1 id="welcome-title">Tiny loops.<br><em>Big questions.</em></h1><p class="lead">Can two circles of DNA become tangled? How can we tell if they are linked? And could that change the probability that a daughter cell loses a plasmid?</p><p>This course takes you from your first crossing diagram to an <strong>exact, testable mathematical prediction</strong>. You need calculus, curiosity, and a browser.</p><button class="btn primary" data-go="knots">Begin module 01 <span aria-hidden="true">→</span></button></div>
+          <div class="hero-art" role="img" aria-label="Decorative drawing of two interlocked loop shapes"><svg viewBox="0 0 400 390" aria-hidden="true"><circle cx="200" cy="195" r="156" fill="none" stroke="#e9d1f1" stroke-width="1" stroke-dasharray="3 9"/><circle cx="200" cy="195" r="108" fill="none" stroke="#e9d1f1" stroke-width="1" stroke-dasharray="3 9"/><path d="M 108 186 C 35 90 174 43 232 146 C 290 248 366 159 317 110 C 258 51 157 126 176 216 C 194 313 325 337 319 262 C 312 183 139 151 108 186 Z" fill="none" stroke="#8e43c3" stroke-width="15" stroke-linecap="round"/><path d="M 104 175 Q 88 159 80 137" fill="none" stroke="#f0569f" stroke-width="18" stroke-linecap="round"/><circle cx="338" cy="88" r="8" fill="#e64d9b"/><circle cx="69" cy="289" r="6" fill="#8e43c3"/><path d="M338 112 v22 M327 123 h22" stroke="#e64d9b" stroke-width="2"/></svg><span class="hero-art-label">Topology studies what stays the same when we deform shapes.</span></div>
+        </div>
+        
+        <div class="k3-anchor"><div class="k3-anchor-head"><h2>Your first 3D knot lab</h2><span>◉ WEBGL · DRAG TO ORBIT</span></div><p class="k3-anchor-description">Drag the knot to look behind the strands. A three-dimensional knot stays the same even when its projection changes.</p><div id="k3-mount-welcome" class="k3-mount" aria-label="3D explorer for welcome"></div></div>
+        <div class="stat-row"><div><strong>01–05</strong><span>Understand knots and links</span></div><div><strong>06–07</strong><span>Make a biological prediction</span></div><div><strong>08</strong><span>Design a research project</span></div></div>
+        <h2>The question that connects it all</h2><div class="notice"><strong>Our motivating question:</strong> If circular plasmid DNA molecules remain topologically connected before cell division, can their reduced number of independently segregating units increase plasmid loss? We will examine this as a <em>hypothesis in a deliberately simplified model</em>, not as an established universal explanation.</div>
+        <div class="two-col"><div class="info-card"><span class="card-icon">⌁</span><h3>You will learn</h3><p>Crossing diagrams, deformation, Reidemeister moves, modular arithmetic, knot coloring, linking numbers, graphs, probability, and simulation.</p></div><div class="info-card"><span class="card-icon">◈</span><h3>You will build</h3><p>An editable graph of linked plasmids, an exact loss-probability computation, a stochastic simulation, and a CSV dataset for further analysis.</p></div></div>
+      </section>
+
+      <section class="lesson" id="knots" hidden aria-labelledby="knots-title">
+        <div class="eyebrow">MODULE 01 / THE FOUNDATIONS</div><h1 id="knots-title">What actually <em>is</em> a knot?</h1><p class="lead">Imagine a piece of string. Tie it in a knot, then glue the two ends together. Now you have a mathematical knot.</p>
+        <div class="k3-anchor"><div class="k3-anchor-head"><h2>Explore knots in real 3D</h2><span>◉ WEBGL · DRAG TO ORBIT</span></div><p class="k3-anchor-description">Rotate an unknot, trefoil, figure-eight, or cinquefoil. The shape is represented by a genuine 3D parametrized closed curve.</p><div id="k3-mount-knots" class="k3-mount" aria-label="3D explorer for knots"></div></div>
+        
+        <div class="definition"><span>DEFINITION</span><p>A <strong>knot</strong> is a closed, non-self-intersecting loop in three-dimensional space. A <strong>link</strong> is a collection of one or more such disjoint closed loops. Knots are considered equivalent if one can deform into the other without cutting or passing strands through each other.</p><small>Mathematically: an embedding of a circle S¹ in 3-space (or a finite disjoint union of circles for links).</small></div>
+        <h2>Explore two-strand closures</h2><p>We draw two strands weaving downward and then connect their ends outside the drawing. Every crossing records which strand travels <em>over</em> the other. Use the buttons to see surprising changes.</p>
+        <div class="lab"><div class="lab-head"><div><span class="lab-kicker">INTERACTIVE LAB 01</span><h3>How many loops are there?</h3></div><span class="live-tag">● LIVE</span></div><div class="lab-grid"><div><div class="segmented" role="group" aria-label="Choose positive crossings"><button id="knot-1" class="seg active" data-twists="1">1 crossing</button><button id="knot-2" class="seg" data-twists="2">2 crossings</button><button id="knot-3" class="seg" data-twists="3">3 crossings</button></div><div class="diagram-box" id="knot-diagram" role="img" aria-label="Diagram of a closed two-strand braid"></div><p class="diagram-caption">Follow a colored strand around its entire closed path. Overpasses are drawn with a small gap underneath.</p></div><div class="lab-results"><span class="small-label">WHAT YOU CREATED</span><h3 id="knot-name">The unknot</h3><div class="metric"><span>Number of closed components</span><strong id="knot-components">1</strong></div><div class="metric"><span>Displayed crossings</span><strong id="knot-crossings">1</strong></div><p id="knot-explanation"></p><div class="tip"><strong>Key idea:</strong> One crossing in a picture does not necessarily mean a genuinely knotted loop. Crossings can disappear by deformation.</div></div></div></div>
+        <h2>Three terms to distinguish</h2><div class="three-col"><div class="info-card compact"><strong>Unknot</strong><p>A closed loop equivalent to a plain circle.</p></div><div class="info-card compact"><strong>Trefoil</strong><p>The simplest nontrivial knot; its minimum crossing number is 3.</p></div><div class="info-card compact"><strong>Hopf link</strong><p>Two linked circles, each individually an unknot.</p></div></div>
+        <div class="math-note"><strong>Connection to calculus:</strong> In calculus a curve can be parameterized by a position vector r(t). For a closed loop, r(0) = r(1). Knot theory asks questions about the global shape that derivatives alone do not answer.</div>
+        <div class="quiz" data-quiz="knots" data-answer="1"><div class="quiz-label">CHECKPOINT 01</div><h3>Which object is a mathematical knot?</h3><div class="quiz-options"><button data-choice="0">An open shoelace with two free ends</button><button data-choice="1">A single closed loop embedded in 3D space</button><button data-choice="2">Any two-dimensional squiggle</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+      </section>
+
+      <section class="lesson" id="crossings" hidden aria-labelledby="crossings-title">
+        <div class="eyebrow">MODULE 02 / READING DIAGRAMS</div><h1 id="crossings-title">The secret is in the <em>crossings.</em></h1><p class="lead">A knot diagram is a flat drawing with a little three-dimensional information hidden at each crossing: who goes over, and who goes under?</p>
+        <div class="k3-anchor"><div class="k3-anchor-head"><h2>Investigate a crossing in 3D</h2><span>◉ WEBGL · DRAG TO ORBIT</span></div><p class="k3-anchor-description">Rotate the two strands, adjust their vertical separation, and switch which one passes over the other.</p><div id="k3-mount-crossings" class="k3-mount" aria-label="3D explorer for crossings"></div></div>
+        
+        <div class="definition"><span>DIAGRAM RULE</span><p>At a crossing, the <strong>over-strand remains continuous</strong> in the drawing, while the under-strand has a tiny break. Changing an overpass to an underpass is a <strong>crossing switch</strong>—not usually a permitted deformation of a knot.</p></div>
+        <div class="lab"><div class="lab-head"><div><span class="lab-kicker">INTERACTIVE LAB 02</span><h3>Unknot a trefoil by switching a crossing</h3></div><span class="live-tag">● LIVE</span></div><div class="lab-grid"><div><div id="switch-diagram" class="diagram-box" role="img" aria-label="Three-crossing closed braid with adjustable over-under information"></div><div id="crossing-buttons" class="control-buttons" role="group" aria-label="Switch individual crossings"></div><button id="reset-crossings" class="btn subtle">Reset all crossings</button></div><div class="lab-results"><span class="small-label">BRAID GENERATORS</span><div class="formula-lg" id="crossing-word">σ₁ · σ₁ · σ₁</div><div class="metric"><span>Algebraic exponent sum</span><strong id="crossing-sum">+3</strong></div><h3 id="crossing-type">Trefoil knot</h3><p id="crossing-message"></p><div class="tip">For <em>two-strand braids only</em>, opposite successive twists cancel algebraically: σ₁σ₁⁻¹ = identity. The closure of σ₁ is an unknot. This shortcut does <strong>not</strong> classify arbitrary knots.</div></div></div></div>
+        <h2>Two operations that sound similar</h2><div class="two-col"><div class="info-card"><h3>Allowed: deform a loop</h3><p>Bend, stretch, or reposition without cutting or moving one strand through another. The knot type remains unchanged.</p></div><div class="info-card"><h3>Not allowed: switch a crossing</h3><p>Pass one strand through another to exchange over and under. This may change the knot type or linking.</p></div></div>
+        <p class="reading-prompt"><strong>Think about it:</strong> Why can the 3-crossing picture describe an unknot after one switch even though it still shows three crossings? Because the number in a particular drawing is not the same as the <em>minimum possible</em> crossing number.</p>
+        <div class="quiz" data-quiz="crossings" data-answer="2"><div class="quiz-label">CHECKPOINT 02</div><h3>Switch one crossing in the positive three-crossing two-strand braid. What is its closure now?</h3><div class="quiz-options"><button data-choice="0">Still the same trefoil</button><button data-choice="1">A Hopf link with two components</button><button data-choice="2">An unknot, after simplifying opposite twists</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+      </section>
+
+      <section class="lesson" id="moves" hidden aria-labelledby="moves-title">
+        <div class="eyebrow">MODULE 03 / EQUIVALENCE</div><h1 id="moves-title">Three moves. <em>Same topology.</em></h1><p class="lead">Reidemeister moves are local changes to a knot diagram that do not change the underlying knot or link.</p>
+        <div class="k3-anchor"><div class="k3-anchor-head"><h2>Reidemeister moves in space</h2><span>◉ WEBGL · DRAG TO ORBIT</span></div><p class="k3-anchor-description">Explore 3D illustrations of the three local diagram moves, then compare them with the exact 2D diagrams below.</p><div id="k3-mount-moves" class="k3-mount" aria-label="3D explorer for moves"></div></div>
+        
+        <div class="lab"><div class="lab-head"><div><span class="lab-kicker">INTERACTIVE LAB 03</span><h3>Try each Reidemeister move</h3></div><span class="live-tag">● LIVE</span></div><div class="segmented move-tabs" role="group" aria-label="Choose Reidemeister move"><button class="seg active" data-move="1">Type I</button><button class="seg" data-move="2">Type II</button><button class="seg" data-move="3">Type III</button></div><div class="move-compare"><div><span class="small-label" id="move-before-label">BEFORE</span><div class="move-diagram" id="move-before" role="img" aria-label="Before Reidemeister move"></div></div><div class="move-arrow" aria-hidden="true">⇄</div><div><span class="small-label" id="move-after-label">AFTER</span><div class="move-diagram" id="move-after" role="img" aria-label="After Reidemeister move"></div></div></div><div class="move-description"><h3 id="move-title">Type I: create or remove a curl</h3><p id="move-text"></p><p class="math-accent" id="move-equation"></p></div></div>
+        <h2>Reidemeister's theorem — in plain language</h2><p>If two tame knot diagrams represent the same knot, a sequence of these three moves (plus smoothly rearranging the drawing) takes you from one to the other. This is what makes them fundamental.</p><div class="notice"><strong>Be careful:</strong> The number of drawn crossings can change under Types I and II. Therefore raw crossing count in one picture is <em>not</em> a knot invariant. The <em>minimum</em> crossing count across all diagrams is a knot invariant, but can be hard to calculate.</div>
+        <div class="quiz" data-quiz="moves" data-answer="0"><div class="quiz-label">CHECKPOINT 03</div><h3>Which Reidemeister move creates or removes a canceling pair of crossings?</h3><div class="quiz-options"><button data-choice="0">Type II</button><button data-choice="1">Type III</button><button data-choice="2">A crossing switch</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+      </section>
+
+      <section class="lesson" id="coloring" hidden aria-labelledby="coloring-title">
+        <div class="eyebrow">MODULE 04 / FIRST INVARIANT</div><h1 id="coloring-title">Can colors detect <em>a knot?</em></h1><p class="lead">We can use the tiny arithmetic system {0, 1, 2} to prove that a trefoil is not an unknot. No abstract algebra prerequisite required.</p>
+        <div class="k3-anchor"><div class="k3-anchor-head"><h2>Why a 3D knot has many diagrams</h2><span>◉ WEBGL · DRAG TO ORBIT</span></div><p class="k3-anchor-description">Turn a trefoil and reveal its projection: the number of visible crossings may change with viewpoint. The Fox coloring lab below applies to the planar diagram.</p><div id="k3-mount-coloring" class="k3-mount" aria-label="3D explorer for coloring"></div></div>
+        
+        <div class="definition"><span>FOX 3-COLORING RULE</span><p>Assign each <strong>arc</strong> (the strand between undercrossings) one of 0, 1, 2. At each crossing, if the over-arc has color <em>o</em> and the two under-arcs have colors <em>u</em> and <em>v</em>, require:</p><div class="formula">2o ≡ u + v &nbsp; (mod 3)</div><p>This means all three colors at a crossing are identical, or all three are different. A <strong>nontrivial</strong> coloring uses at least two colors somewhere in the whole knot diagram.</p></div>
+        <div class="lab"><div class="lab-head"><div><span class="lab-kicker">INTERACTIVE LAB 04</span><h3>Solve the trefoil coloring puzzle</h3></div><span class="live-tag">● LIVE</span></div><div class="coloring-layout"><div><p class="small-label">THREE ARCS IN A STANDARD TREFOIL</p><div class="color-arcs"><div class="arc-card"><div class="arc-line" id="arc-line-a"></div><label for="arc-a">Arc A</label><select id="arc-a"><option value="0">0 · Coral</option><option value="1">1 · Teal</option><option value="2">2 · Gold</option></select></div><div class="arc-card"><div class="arc-line" id="arc-line-b"></div><label for="arc-b">Arc B</label><select id="arc-b"><option value="0">0 · Coral</option><option value="1">1 · Teal</option><option value="2">2 · Gold</option></select></div><div class="arc-card"><div class="arc-line" id="arc-line-c"></div><label for="arc-c">Arc C</label><select id="arc-c"><option value="0">0 · Coral</option><option value="1">1 · Teal</option><option value="2">2 · Gold</option></select></div></div><p class="diagram-caption">Arc labels encode the crossing incidence of a standard trefoil; this is an algebraic schematic, not a planar knot drawing.</p><div class="control-buttons"><button id="color-hint" class="btn subtle">Show one nontrivial solution</button><button id="color-reset" class="btn subtle">Reset</button></div></div><div class="lab-results"><span class="small-label">TREFOIL CROSSING EQUATIONS</span><div class="equation-list"><div id="eq-a">A over: 2A ≡ B + C</div><div id="eq-b">B over: 2B ≡ C + A</div><div id="eq-c">C over: 2C ≡ A + B</div></div><h3 id="color-status">A valid trivial coloring</h3><p id="color-explanation"></p><div class="metric"><span>Total valid trefoil 3-colorings</span><strong>9</strong></div><div class="metric"><span>Nontrivial among those</span><strong>6</strong></div></div></div></div>
+        <h2>Why is this useful?</h2><p>A diagram of the unknot has only 3 colorings (one constant assignment for each color). The trefoil has 9. Because the total number of Fox 3-colorings is unchanged under Reidemeister moves, <strong>the trefoil cannot be the unknot</strong>.</p><div class="math-note"><strong>Research-level seed:</strong> Writing crossing rules as a matrix equation over arithmetic modulo 3 leads to an invariant that is computationally testable. Next, try doing the same thing modulo 5.</div>
+        <div class="quiz" data-quiz="coloring" data-answer="1"><div class="quiz-label">CHECKPOINT 04</div><h3>Which statement makes a valid Fox 3-coloring nontrivial?</h3><div class="quiz-options"><button data-choice="0">Every arc has the same color</button><button data-choice="1">At least two colors occur across the diagram</button><button data-choice="2">A crossing has exactly two different colors</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+      </section>
+
+      <section class="lesson" id="linking" hidden aria-labelledby="linking-title">
+        <div class="eyebrow">MODULE 05 / TWO COMPONENTS</div><h1 id="linking-title">How linked are <em>two loops?</em></h1><p class="lead">A trefoil is a knot in one circle. Two circular DNA molecules can instead form a <strong>catenane</strong>: a link of distinct circles.</p>
+        <div class="k3-anchor"><div class="k3-anchor-head"><h2>Measure linking with calculus</h2><span>◉ WEBGL · DRAG TO ORBIT</span></div><p class="k3-anchor-description">Rotate two linked rings, reverse orientation, and evaluate a numerical approximation of the Gauss linking integral.</p><div id="k3-mount-linking" class="k3-mount" aria-label="3D explorer for linking"></div></div>
+        
+        <div class="definition"><span>LINKING NUMBER</span><p>Choose directions (orientations) for <em>both</em> components. Assign +1 or −1 to each crossing involving different components, using the standard oriented crossing convention. Then:</p><div class="formula">Lk = ½ × (sum of signed intercomponent crossings)</div><p>Linking number is unchanged by deforming the two closed curves without allowing them to pass through each other. Reversing the orientation of just one component reverses the sign.</p></div>
+        <div class="lab"><div class="lab-head"><div><span class="lab-kicker">INTERACTIVE LAB 05</span><h3>Change the linking number</h3></div><span class="live-tag">● LIVE</span></div><div class="lab-grid"><div><div class="segmented" role="group" aria-label="Number of crossings in two component link"><button class="seg active" data-link-count="2">2 crossings</button><button class="seg" data-link-count="4">4 crossings</button></div><div class="diagram-box" id="link-diagram" role="img" aria-label="Oriented two-component link from a two-strand braid"></div><div class="control-buttons" id="link-buttons" role="group" aria-label="Change crossings"></div><p class="diagram-caption">All strands are oriented downward in the braid region. Blue/orange identify the two closed components. + means the positive braid generator.</p></div><div class="lab-results"><span class="small-label">SIGNED CROSSINGS</span><div class="formula-lg" id="link-signs">+1 +1</div><div class="metric"><span>Sum of crossing signs</span><strong id="link-sum">+2</strong></div><div class="metric"><span>Linking number</span><strong id="link-value">+1</strong></div><h3 id="link-type">Hopf link</h3><p id="link-message"></p></div></div></div>
+        <div class="notice"><strong>Limitation of this invariant:</strong> Lk = 0 does not guarantee two components are unlinked! Some more complicated links, including the Whitehead link, have linking number 0 despite being nontrivial. In the two-strand examples here, opposite twists do cancel.</div>
+        <h2>Why it matters for plasmid DNA</h2><p>Circular DNA can form links following replication. In bacteria, enzymes such as topoisomerase IV can separate (decatenate) linked DNA rings. Knot theory provides descriptions of the topology; biochemistry determines the real dynamics of making and resolving these links.</p>
+        <div class="quiz" data-quiz="linking" data-answer="2"><div class="quiz-label">CHECKPOINT 05</div><h3>What is the linking number for two positive intercomponent crossings?</h3><div class="quiz-options"><button data-choice="0">+2</button><button data-choice="1">0</button><button data-choice="2">+1</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+      </section>
+
+      <section class="lesson" id="biology" hidden aria-labelledby="biology-title">
+        <div class="eyebrow">MODULE 06 / THE BIOLOGY</div><h1 id="biology-title">When DNA behaves <em>like a link.</em></h1><p class="lead">Many bacterial plasmids are circular DNA molecules. Their inheritance combines geometry, molecular machinery, and probability.</p>
+        <div class="k3-anchor"><div class="k3-anchor-head"><h2>Explore circular DNA in 3D</h2><span>◉ WEBGL · DRAG TO ORBIT</span></div><p class="k3-anchor-description">Inspect two stylized double-helical plasmids before and after a topology-changing decatenation event.</p><div id="k3-mount-biology" class="k3-mount" aria-label="3D explorer for biology"></div></div>
+        
+        <div class="biology-steps"><div class="bio-step"><span>01</span><div><h3>Replication</h3><p>A plasmid is copied. Circular daughter DNA molecules can remain topologically interlinked, forming <strong>catenanes</strong>.</p></div></div><div class="bio-step"><span>02</span><div><h3>Decatenation</h3><p>Type II topoisomerases can pass one DNA duplex through another and resolve links. In <em>E. coli</em>, topoisomerase IV is a major decatenating enzyme.</p></div></div><div class="bio-step"><span>03</span><div><h3>Segregation</h3><p>At cell division, plasmids must reach daughter cells. Copy number, active partition systems, localization, multimers, and other mechanisms affect inheritance.</p></div></div><div class="bio-step"><span>04</span><div><h3>Possible plasmid loss</h3><p>A daughter with no copy is <strong>plasmid-free</strong>. We will ask whether unresolved interlinks can reduce independently segregating units in a simple model.</p></div></div></div>
+        <div class="lab"><div class="lab-head"><div><span class="lab-kicker">THOUGHT EXPERIMENT</span><h3>Same copy number, different inheritance units</h3></div></div><div class="bio-comparison"><div><div class="mini-circles"><span>○</span><span>○</span></div><h3>Two separate rings</h3><p>Two units are randomly assigned to daughters, independently.</p><strong>Chance a specified daughter gets none: ¼</strong></div><div><div class="mini-circles linked"><span>○</span><span>○</span></div><h3>One linked pair</h3><p>Assume the linked pair must travel together as one unit.</p><strong>Chance a specified daughter gets none: ½</strong></div></div><p class="diagram-caption">This illustrates a hypothesis about inheritance units, <strong>not</strong> a direct experimental estimate or a claim that all linked plasmids behave this way.</p></div>
+        <h2>Three concepts that are not interchangeable</h2><div class="three-col"><div class="info-card compact"><h3>Knots</h3><p>One DNA circle tied into a nontrivial topology.</p></div><div class="info-card compact"><h3>Catenanes</h3><p>Two or more distinct DNA circles linked together.</p></div><div class="info-card compact"><h3>Multimers</h3><p>Multiple plasmid genomes joined into a larger DNA molecule; not the same as catenated separate circles.</p></div></div>
+        <div class="notice"><strong>Scientific honesty:</strong> Plasmid loss is <em>not simply caused by knotting</em>. Replication, copy-number regulation, partition, multimer resolution, fitness, and selection can dominate. The following graph model isolates one possible topology-related mechanism to study mathematically.</div>
+        <div class="quiz" data-quiz="biology" data-answer="0"><div class="quiz-label">CHECKPOINT 06</div><h3>What is a catenane in this context?</h3><div class="quiz-options"><button data-choice="0">Two or more separate DNA rings that are topologically linked</button><button data-choice="1">A single open DNA strand</button><button data-choice="2">Any plasmid that has been lost during division</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+      </section>
+
+      <section class="lesson" id="model" hidden aria-labelledby="model-title">
+        <div class="eyebrow">MODULE 07 / YOUR FIRST MODEL</div><h1 id="model-title">From links to <em>loss probability.</em></h1><p class="lead">Turn plasmid copies into vertices of a graph. A potential unresolved link becomes an edge. A connected group is assumed to segregate together.</p>
+        <div class="k3-anchor"><div class="k3-anchor-head"><h2>Edit the graph directly in 3D</h2><span>◉ WEBGL · DRAG TO ORBIT</span></div><p class="k3-anchor-description">Click two 3D spheres to add or remove a candidate constraint edge. The exact loss probability and original graph lab update together.</p><div id="k3-mount-model" class="k3-mount" aria-label="3D explorer for model"></div></div>
+        
+        <div class="definition"><span>THE MODEL — ALL ASSUMPTIONS EXPLICIT</span><p>Start with <strong>n</strong> circular plasmid copies (graph vertices) and <strong>m</strong> potential physical-link constraints (edges). Each edge independently resolves before division with probability <strong>q</strong>. Every remaining connected component is one <em>inseparable segregation unit</em>; each unit goes to left or right daughter with independent probability ½.</p><div class="formula">P(a specified daughter loses all copies | K units) = 2<sup>−K</sup></div><p>Therefore, the exact prediction is the average of 2<sup>−K</sup> over all possible patterns of resolved edges. This graph is a <strong>coarse-grained constraint model</strong>, not a complete topological classification of DNA links.</p></div>
+        <div class="lab model-lab"><div class="lab-head"><div><span class="lab-kicker">INTERACTIVE LAB 07</span><h3>Build a plasmid-link graph</h3></div><span class="live-tag">● COMPUTED EXACTLY</span></div><div class="model-controls"><label>Plasmid copies <select id="n-copies"><option value="3">3 copies</option><option value="4">4 copies</option><option value="5" selected>5 copies</option><option value="6">6 copies</option></select></label><label>Starting graph <select id="graph-preset"><option value="none">No links</option><option value="pairs">Disjoint pairs</option><option value="chain" selected>Chain</option><option value="ring">Ring (cycle)</option><option value="star">Star</option><option value="triangle">Triangle + others</option></select></label></div><div class="model-grid"><div><div class="graph-board" id="plasmid-graph" role="img" aria-label="Graph of plasmid copies and potential unresolved links"></div><p class="diagram-caption">Each numbered dot is one plasmid copy; each connecting line is a potential pairwise linkage constraint. Remove a link below or add a new one.</p><div class="edge-editor"><label for="edge-from">Connect</label><select id="edge-from" aria-label="First plasmid"></select><span>to</span><select id="edge-to" aria-label="Second plasmid"></select><button class="btn subtle" id="add-edge">Add link</button></div><div id="edge-list" class="edge-list" aria-label="Links in graph"></div><p class="edge-warning" id="edge-warning" role="status"></p></div><div><div class="slider-header"><label for="resolution-q"><strong>Link resolution probability q</strong></label><strong id="q-label">50%</strong></div><input id="resolution-q" type="range" min="0" max="100" step="5" value="50"><div class="range-ends"><span>0% · none resolve</span><span>100% · all resolve</span></div><div class="result-grid"><div class="result-box"><span>Copies (n)</span><strong id="stat-n">5</strong></div><div class="result-box"><span>Candidate links (m)</span><strong id="stat-m">4</strong></div><div class="result-box accent"><span>Predicted loss · chosen daughter</span><strong id="stat-p">0.00%</strong></div><div class="result-box"><span>At least one daughter loses</span><strong id="stat-any">0.00%</strong></div></div><div class="model-insight" id="forest-insight"></div></div></div><div class="divider-inner"></div><div class="simulation-header"><div><h3>Does simulation match the exact answer?</h3><p>Each trial resolves edges independently, finds connected components, then assigns each component to one of two daughters.</p></div><button id="run-simulation" class="btn primary">Simulate 10,000 divisions ↗</button></div><div class="comparison-chart"><div><span>Exact mathematical probability</span><div class="bar-track"><div class="bar exact" id="exact-bar"></div></div><strong id="exact-chart-label">—</strong></div><div><span>Monte Carlo estimate</span><div class="bar-track"><div class="bar simulated" id="sim-bar"></div></div><strong id="sim-chart-label">Run the simulation</strong></div></div><p id="sim-status" class="diagram-caption" aria-live="polite">The simulation starts when you press the button. All calculations run locally in your browser.</p><div class="model-actions"><button id="export-sweep" class="btn subtle">Download q-sweep CSV ↓</button><button id="reset-graph" class="btn subtle">Reset graph ↺</button></div></div>
+        <h2>Derive the exact formula</h2><div class="math-note"><p>Let <strong>E</strong> be the candidate-edge set and <strong>F ⊆ E</strong> the subset of edges that remain unresolved. If <strong>c(F)</strong> counts connected components of the graph with edge set F, then</p><div class="formula smaller">P<sub>loss</sub>(q) = Σ<sub>F⊆E</sub> q<sup>m−|F|</sup>(1−q)<sup>|F|</sup> 2<sup>−c(F)</sup></div><p>This is the probability a <em>specified (or uniformly sampled)</em> daughter cell receives no plasmid. Under these assumptions, the probability that <em>at least one of the two</em> daughters is plasmid-free is twice this value (because n ≥ 1). Those are different observables.</p><p id="formula-special"></p></div>
+        <h2>Project over several generations</h2><p><strong>Optional simplifying assumption:</strong> among surviving lineages, the same copy number and graph distribution are restored before every division, with independent outcomes between generations.</p><div class="generation-card"><label for="generation-range">Generations: <strong id="generation-label">12</strong></label><input id="generation-range" type="range" min="1" max="40" step="1" value="12"><div id="generation-plot" role="img" aria-label="Predicted retention probability over generations"></div><p id="generation-result"></p></div>
+        <div class="notice"><strong>Model boundaries:</strong> Not all DNA links are described by pairwise edges (e.g., higher-order linking); a topological link need not imply perfect physical co-segregation. The model neglects active partition, replication noise, growth, selection, nonrandom localization, and link-resolving enzyme kinetics. The generational projection adds a strong reset assumption. Use this lab to <em>formulate hypotheses</em>, not to report empirical plasmid-loss rates.</div>
+        <div class="quiz" data-quiz="model" data-answer="1"><div class="quiz-label">CHECKPOINT 07</div><h3>If four copies segregate independently, what is the loss probability for one specified daughter?</h3><div class="quiz-options"><button data-choice="0">1/4</button><button data-choice="1">1/16</button><button data-choice="2">1/2</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+      </section>
+
+      <section class="lesson" id="research" hidden aria-labelledby="research-title">
+        <div class="eyebrow">MODULE 08 / FROM LEARNING TO RESEARCH</div><h1 id="research-title">You have a model.<br><em>Now ask better questions.</em></h1><p class="lead">The path from a beautiful mathematical toy to publishable biological mathematics is proof, careful validation, and a genuinely new question.</p>
+        <div class="k3-anchor"><div class="k3-anchor-head"><h2>Explore a 3D probability landscape</h2><span>◉ WEBGL · DRAG TO ORBIT</span></div><p class="k3-anchor-description">Investigate the exact forest-model equation across copy number n and resolution probability q, then export the 3D mesh.</p><div id="k3-mount-research" class="k3-mount" aria-label="3D explorer for research"></div></div>
+        
+        <div class="research-feature"><div class="research-icon">∑</div><div><span class="lab-kicker">A FIRST PROPOSITION YOU CAN PROVE</span><h2>Adding a segregation constraint cannot decrease loss in this toy model.</h2><p>Keep q fixed. Add an extra candidate edge between two vertices. Couple the two models by using the same random outcomes for all existing edges. The new edge may join two components, or may have no effect. Therefore the number of units <em>K</em> cannot increase, so 2<sup>−K</sup> cannot decrease. Taking expectations proves the claim.</p><p><strong>Challenge:</strong> When is the inequality strict? What changes when extra edges complete cycles rather than join previously separate components?</p></div></div>
+        <h2>Three research directions</h2><div class="research-tracks"><div class="research-track"><span>TRACK A · MATHEMATICS</span><h3>Derive formulas for families of graphs</h3><p>For every forest with n vertices and m candidate edges, prove the exact expression below. Compare trees and graphs with cycles under partial edge resolution.</p><div class="formula smaller">P<sub>loss</sub>(q) = 2<sup>−n</sup>(2−q)<sup>m</sup></div></div><div class="research-track"><span>TRACK B · COMPUTATION</span><h3>Exact enumeration versus Monte Carlo</h3><p>Export a q-sweep from Module 07. Plot theory against thousands of simulated outcomes, quantify Monte Carlo standard errors, and explore how graph connectivity and cycle redundancy matter.</p></div><div class="research-track"><span>TRACK C · BIOLOGY</span><h3>Connect topology to measurable data</h3><p>Seek plasmid-link distributions and segregational-loss data from published experiments or collaborators. Compare the graph model to copy-number-only and active-partition alternatives, then fit and test predictions.</p></div></div>
+        <h2>Turn your question into a study</h2><div class="research-steps"><div><span>1</span><p><strong>Define an observable.</strong> Will you measure fraction of plasmid-free daughters, an individual lineage's loss rate, or population prevalence? These are not identical.</p></div><div><span>2</span><p><strong>Prove a property.</strong> Try monotonicity in q, closed forms for forests, or a structural comparison for cyclic graphs.</p></div><div><span>3</span><p><strong>Test the algorithm.</strong> Check q = 0 and q = 1, small graphs by hand, and Monte Carlo convergence against exact enumeration.</p></div><div><span>4</span><p><strong>Test the biology.</strong> Distinguish catenanes, DNA multimers, copy number and active partition; establish how experimental topology corresponds to your graph edges.</p></div><div><span>5</span><p><strong>Check novelty honestly.</strong> A correct formula is not automatically a new theorem or publishable discovery. Review graph reliability, Tutte/random-cluster polynomials, and plasmid-segregation literature before making originality claims.</p></div></div>
+        <div class="math-note"><strong>Suggested starter research question:</strong> “Under independent decatenation of candidate pairwise constraints, how do graph cycles and edge arrangement alter the expected probability of plasmid-free daughter cells at a fixed plasmid copy number?” This is a <em>research direction</em>, not a claim that the subject has not already been studied.</div>
+        <h2>Mini glossary</h2><div class="glossary"><div><strong>Ambient isotopy</strong><span>Continuous deformation of space taking one embedding into another.</span></div><div><strong>Braid closure</strong><span>Join corresponding top and bottom endpoints of a braid to create closed loops.</span></div><div><strong>Catenane</strong><span>Two or more separate closed DNA molecules physically linked.</span></div><div><strong>Component</strong><span>One closed loop in a link; in the graph model, one connected group of vertices.</span></div><div><strong>Invariant</strong><span>A quantity or property unchanged under allowed topological deformations.</span></div><div><strong>Segregational loss</strong><span>Production of plasmid-free descendants due to failures of plasmid inheritance at division.</span></div></div>
+        <h2>Further reading and scientific sources</h2><p class="source-intro">These readings justify the mathematics and biological motivation; the graph-to-loss model in this course is explicitly illustrative.</p><div class="sources"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12398458/" target="_blank" rel="noopener noreferrer">Fox coloring and mathematical knot invariants <span>↗</span></a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6698734/" target="_blank" rel="noopener noreferrer">Circular DNA, replication, knots and catenanes <span>↗</span></a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2647305/" target="_blank" rel="noopener noreferrer">Why and how topoisomerases unlink DNA <span>↗</span></a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10433428/" target="_blank" rel="noopener noreferrer">A mathematician’s guide to plasmid biology <span>↗</span></a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11573283/" target="_blank" rel="noopener noreferrer">Plasmid localization and partition <span>↗</span></a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8600371/" target="_blank" rel="noopener noreferrer">Mathematical models of plasmid population dynamics <span>↗</span></a></div>
+        <div class="quiz" data-quiz="research" data-answer="2"><div class="quiz-label">FINAL CHECKPOINT 08</div><h3>Which is the most defensible next step toward a research paper?</h3><div class="quiz-options"><button data-choice="0">Claim that topological knots cause all plasmid loss</button><button data-choice="1">Call the model experimentally validated because a simulation matches it</button><button data-choice="2">Prove results, check prior literature, and compare predictions with biological evidence</button></div><p class="quiz-feedback" aria-live="polite"></p></div>
+      </section>
+      <footer class="lesson-footer"><button id="prev-lesson" class="btn subtle">← Previous</button><span id="lesson-position">Start here</span><button id="next-lesson" class="btn primary">Next module →</button></footer>
+      <footer class="site-footer">KNOT LAB · HTML / CSS / JavaScript + WebGL · Offline-friendly · Made for learning, not clinical or biological prediction. <button id="reset-progress" class="text-btn">Reset learning progress</button></footer>
+    </main>
+  </div>
+
+<script>
+/* Knot Lab — dependency-free, offline-friendly interactive course. */
+'use strict';
+const $ = (id) => document.getElementById(id);
+const ids = ['welcome','knots','crossings','moves','coloring','linking','biology','model','research'];
+const palette = ['#8e43c3','#eb55a3','#bf6dc8','#6869d9','#b965ca','#9968d7'];
+const svgBg = '#fff9ff';
+const quizExplanations = {
+  knots:'A mathematical knot must be closed. A link may contain more than one disjoint circle.',
+  crossings:'The exponent sum changes from 3 to 1, and opposite generators cancel. The closure of a single two-strand twist is an unknot.',
+  moves:'Type II introduces or removes two crossings of opposite sign in the oriented two-strand example.',
+  coloring:'A valid nontrivial coloring obeys every crossing relation and is not constant across the entire knot.',
+  linking:'Linking number = (+1 + +1) / 2 = +1 for the chosen downward braid orientations.',
+  biology:'A catenane contains distinct closed DNA molecules that are topologically linked.',
+  model:'Four independent copies mean K = 4 inheritance units, so one specified daughter loses all four with probability (1/2)^4 = 1/16.',
+  research:'Simulation verifies your implementation against an assumed model; it cannot, by itself, validate the biology or establish mathematical novelty.'
+};
+let completed = new Set();
+try { completed = new Set(JSON.parse(localStorage.getItem('knotlab-checkpoints-v1') || '[]').filter(v=>ids.includes(v))); } catch (_) { completed = new Set(); }
+function storeProgress(){try{localStorage.setItem('knotlab-checkpoints-v1',JSON.stringify([...completed]));}catch(_){}}
+function updateProgress(){
+  $('progress-count').textContent=`${completed.size} / 8`;
+  $('progress-fill').style.width=`${completed.size/8*100}%`;
+  document.querySelectorAll('[data-check]').forEach(el => el.classList.toggle('done',completed.has(el.dataset.check)));
+}
+function showLesson(id){
+  if(!ids.includes(id))id='welcome';
+  ids.forEach(x=>$(x).hidden=x!==id);
+  document.querySelectorAll('[data-nav]').forEach(a=>{const isActive=a.dataset.nav===id;a.classList.toggle('active',isActive);if(isActive)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  const i=ids.indexOf(id);
+  $('prev-lesson').disabled=i===0;
+  $('next-lesson').disabled=i===ids.length-1;
+  $('lesson-position').textContent=i===0?'Welcome':`Module ${String(i).padStart(2,'0')} of 08`;
+  $('next-lesson').textContent=i===ids.length-2?'Final module →':'Next module →';
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function navigate(id){if(!ids.includes(id))id='welcome'; if(location.hash.slice(1)===id)showLesson(id);else location.hash=id;}
+window.addEventListener('hashchange',()=>showLesson(decodeURIComponent(location.hash.slice(1))));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.go)));
+$('prev-lesson').addEventListener('click',()=>navigate(ids[Math.max(0,ids.indexOf(location.hash.slice(1)||'welcome')-1)]));
+$('next-lesson').addEventListener('click',()=>navigate(ids[Math.min(ids.length-1,ids.indexOf(location.hash.slice(1)||'welcome')+1)]));
+$('reset-progress').addEventListener('click',()=>{if(!confirm('Reset all 8 checkpoint completions on this device?'))return;completed.clear();storeProgress();updateProgress();document.querySelectorAll('.quiz-options button').forEach(b=>{b.classList.remove('correct','incorrect');b.disabled=false;});document.querySelectorAll('.quiz-feedback').forEach(p=>p.textContent='');});
+document.querySelectorAll('.quiz').forEach(box=>{
+  const key=box.dataset.quiz;
+  const answer=Number(box.dataset.answer);
+  const feedback=box.querySelector('.quiz-feedback');
+  const options=[...box.querySelectorAll('[data-choice]')];
+  if(completed.has(key)){feedback.textContent='✓ Previously completed. You may try the question again.';}
+  options.forEach(button=>button.addEventListener('click',()=>{
+    const chosen=Number(button.dataset.choice);
+    options.forEach(b=>b.classList.remove('correct','incorrect'));
+    button.classList.add(chosen===answer?'correct':'incorrect');
+    if(chosen===answer){completed.add(key);storeProgress();updateProgress();feedback.textContent='✓ Correct! '+quizExplanations[key];}
+    else feedback.textContent='Try again. '+(key==='model'?'Hint: probability each independent copy goes to the other daughter is 1/2.':'Revisit the explanation above and test another answer.');
+  }));
+});
+updateProgress();showLesson(decodeURIComponent(location.hash.slice(1)||'welcome'));
+
+/* SVG braid renderer. An over-strand is drawn with a background halo to cut the under-strand. */
+function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');}
+function strokePath(d,color,w=7){return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;}
+function braidSVG(word,{lanes=2,closed=true}={}){
+  const n=word.length;
+  const gap=lanes===2?100:78, step=lanes===2?68:67;
+  const left=lanes===2?145:77;
+  const top=closed?55:35;
+  const bottom=top+Math.max(n,1)*step;
+  const width=lanes===2?400:315, height=bottom+(closed?58:34);
+  const laneX=i=>left+i*gap;
+  const isSingle=closed&&lanes===2&&n%2===1;
+  const strandColor=origin=>isSingle?palette[0]:palette[origin%palette.length];
+  let out=`<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`;
+  let arrangement=Array.from({length:lanes},(_,i)=>i);
+  if(closed){
+    const l=laneX(0),r=laneX(lanes-1);
+    out+=strokePath(`M ${l} ${top} C ${l-98} ${top-34}, ${l-98} ${bottom+34}, ${l} ${bottom}`,strandColor(0));
+    out+=strokePath(`M ${r} ${top} C ${r+98} ${top-34}, ${r+98} ${bottom+34}, ${r} ${bottom}`,strandColor(lanes-1));
+  }
+  if(!n){for(let i=0;i<lanes;i++)out+=strokePath(`M ${laneX(i)} 25 L ${laneX(i)} 215`,strandColor(i));return out+'</svg>';}
+  for(let j=0;j<n;j++){
+    const {at,sign}=word[j];
+    const y=top+j*step, y1=y+step, x1=laneX(at),x2=laneX(at+1);
+    for(let lane=0;lane<lanes;lane++) if(lane!==at&&lane!==at+1)out+=strokePath(`M ${laneX(lane)} ${y} L ${laneX(lane)} ${y1}`,strandColor(arrangement[lane]));
+    const fromLeft=arrangement[at],fromRight=arrangement[at+1];
+    const dl=`M ${x1} ${y} C ${x1} ${y+step*.31}, ${x2} ${y+step*.69}, ${x2} ${y1}`;
+    const dr=`M ${x2} ${y} C ${x2} ${y+step*.31}, ${x1} ${y+step*.69}, ${x1} ${y1}`;
+    const under=sign===1?{d:dr,c:strandColor(fromRight)}:{d:dl,c:strandColor(fromLeft)};
+    const over=sign===1?{d:dl,c:strandColor(fromLeft)}:{d:dr,c:strandColor(fromRight)};
+    out+=strokePath(under.d,under.c);
+    // Only mask the underpass near the crossing itself; segment ends remain naturally joined.
+    const midX=(x1+x2)/2,midY=(y+y1)/2;
+    const slash=sign===1?1:-1;
+    const dMask=`M ${midX-15*slash} ${midY-10} L ${midX+15*slash} ${midY+10}`;
+    out+=strokePath(dMask,svgBg,17);
+    out+=strokePath(over.d,over.c);
+    [arrangement[at],arrangement[at+1]]=[arrangement[at+1],arrangement[at]];
+  }
+  return out+'</svg>';
+}
+function braidWord(signs){return signs.map(sign=>({at:0,sign}));}
+const fmtSigned=x=>(x>0?'+':'')+x;
+
+/* Module 01 */
+let knotTwists=1;
+const knotDescriptions={
+  1:['The unknot','The single displayed twist can be removed by a Type I Reidemeister move. Following the strand leads around exactly one closed circle.'],
+  2:['The Hopf link','Two differently colored components loop around each other. Neither component is itself knotted, but they are linked together.'],
+  3:['The trefoil knot','The closure has one connected component, but it cannot be simplified to a plain circle without a strand passing through another.']
+};
+function updateKnot(){
+  document.querySelectorAll('[data-twists]').forEach(b=>{b.classList.toggle('active',Number(b.dataset.twists)===knotTwists);b.setAttribute('aria-pressed',String(Number(b.dataset.twists)===knotTwists));});
+  $('knot-diagram').innerHTML=braidSVG(Array.from({length:knotTwists},()=>({at:0,sign:1})));
+  $('knot-name').textContent=knotDescriptions[knotTwists][0];
+  $('knot-explanation').textContent=knotDescriptions[knotTwists][1];
+  $('knot-components').textContent=String(knotTwists%2?1:2);
+  $('knot-crossings').textContent=String(knotTwists);
+}
+document.querySelectorAll('[data-twists]').forEach(b=>b.addEventListener('click',()=>{knotTwists=Number(b.dataset.twists);updateKnot();}));updateKnot();
+
+/* Module 02 */
+let crossingSigns=[1,1,1];
+function updateCrossings(){
+  $('switch-diagram').innerHTML=braidSVG(braidWord(crossingSigns));
+  const exponent=crossingSigns.reduce((a,b)=>a+b,0);
+  $('crossing-word').textContent=crossingSigns.map(v=>v===1?'σ₁':'σ₁⁻¹').join(' · ');
+  $('crossing-sum').textContent=fmtSigned(exponent);
+  const name=Math.abs(exponent)===3?(exponent>0?'Trefoil knot':'Mirror trefoil knot'):'Unknot';
+  $('crossing-type').textContent=name;
+  $('crossing-message').textContent=Math.abs(exponent)===3?'All three twists have the same sign. The diagram closes into a trefoil (or its mirror image).':'There are both positive and negative twists. Cancel a neighboring opposite pair: the remaining one-twist closure is an unknot.';
+  $('crossing-buttons').innerHTML=crossingSigns.map((v,i)=>`<button type="button" data-switch="${i}" aria-label="Switch crossing ${i+1}">Crossing ${i+1}: ${v===1?'+':'−'} ↕</button>`).join('');
+  $('crossing-buttons').querySelectorAll('[data-switch]').forEach(button=>button.addEventListener('click',()=>{crossingSigns[Number(button.dataset.switch)]*=-1;updateCrossings();}));
+}
+$('reset-crossings').addEventListener('click',()=>{crossingSigns=[1,1,1];updateCrossings();});updateCrossings();
+
+/* Module 03: RIII visualizes the braid relation, an exact local version of the move. */
+let moveType=1;
+function typeISVG(after){
+  let s='<svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+  if(!after)s+=strokePath('M 150 20 L 150 220',palette[0],8);
+  else {
+    // A local curl: an extra loop returns across the earlier part of its own strand.
+    // One continuous arc that loops and crosses its earlier vertical segment once.
+    const curled='M 150 20 L150 84 C150 127 101 128 101 92 C101 54 198 54 198 103 C198 147 150 154 150 220';
+    s+=strokePath(curled,palette[0],8);
+    // Bridge follows the real Bezier curve at its self-crossing near (150, 65).
+    const bridge='M 135.144 65.344 Q 149.5 63.7 163.856 67.016';
+    s+=strokePath(bridge,svgBg,19);
+    s+=strokePath(bridge,palette[0],8);
+  }
+  return s+'</svg>';
+}
+const moveInfo={
+  1:['Type I: create or remove a curl','Add one local twist (a kink) to a single strand, or remove it. The number of crossings changes by one; the knot remains equivalent. The picture is a schematic of a local piece of string.','Crossing count: 0 ⇄ 1'],
+  2:['Type II: cancel two crossings','Pull one strand across another and back. The pair has opposite crossing signs. The diagram shows the exact two-strand braid cancellation σ₁σ₁⁻¹ = identity.','Crossing count: 0 ⇄ 2'],
+  3:['Type III: slide a strand past a crossing','Move one strand across the crossing of two others without changing which is above which. Here three-strand braids demonstrate the relation σ₁σ₂σ₁ = σ₂σ₁σ₂.','Crossing count: 3 ⇄ 3']
+};
+function updateMove(){
+  document.querySelectorAll('[data-move]').forEach(b=>{b.classList.toggle('active',Number(b.dataset.move)===moveType);b.setAttribute('aria-pressed',String(Number(b.dataset.move)===moveType));});
+  if(moveType===1){$('move-before').innerHTML=typeISVG(false);$('move-after').innerHTML=typeISVG(true);}
+  if(moveType===2){$('move-before').innerHTML=braidSVG([],{closed:false});$('move-after').innerHTML=braidSVG(braidWord([1,-1]),{closed:false});}
+  if(moveType===3){$('move-before').innerHTML=braidSVG([{at:0,sign:1},{at:1,sign:1},{at:0,sign:1}],{lanes:3,closed:false});$('move-after').innerHTML=braidSVG([{at:1,sign:1},{at:0,sign:1},{at:1,sign:1}],{lanes:3,closed:false});}
+  $('move-title').textContent=moveInfo[moveType][0];$('move-text').textContent=moveInfo[moveType][1];$('move-equation').textContent=moveInfo[moveType][2];
+}
+document.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',()=>{moveType=Number(b.dataset.move);updateMove();}));updateMove();
+
+/* Module 04 */
+const mod3=x=>((x%3)+3)%3;
+function updateColor(){
+  const v=[$('arc-a'),$('arc-b'),$('arc-c')].map(el=>Number(el.value));
+  const rules=[mod3(2*v[0]-v[1]-v[2])===0,mod3(2*v[1]-v[2]-v[0])===0,mod3(2*v[2]-v[0]-v[1])===0];
+  'abc'.split('').forEach((letter,i)=>{$('arc-line-'+letter).style.borderColor=[palette[1],palette[0],palette[2]][v[i]];});
+  'abc'.split('').forEach((letter,i)=>{const el=$('eq-'+letter);el.classList.toggle('passing',rules[i]);el.classList.toggle('failing',!rules[i]);el.textContent=`${letter.toUpperCase()} over: ${2*v[i]} ≡ ${v[(i+1)%3]} + ${v[(i+2)%3]} (mod 3) ${rules[i]?'✓':'✕'}`;});
+  const valid=rules.every(Boolean),nontrivial=new Set(v).size>1;
+  $('color-status').textContent=!valid?'Not a valid coloring yet':nontrivial?'✓ A nontrivial coloring!':'A valid trivial coloring';
+  $('color-explanation').textContent=!valid?'At least one crossing condition fails. Try making all three arc colors distinct.':nontrivial?'All crossing equations hold and more than one color is used. This helps distinguish the trefoil from the unknot.':'Every arc is identical, so the rules hold, but this does not detect a nontrivial knot.';
+}
+['arc-a','arc-b','arc-c'].forEach(id=>$(id).addEventListener('change',updateColor));
+$('color-hint').addEventListener('click',()=>{$('arc-a').value='0';$('arc-b').value='1';$('arc-c').value='2';updateColor();});
+$('color-reset').addEventListener('click',()=>{$('arc-a').value='0';$('arc-b').value='0';$('arc-c').value='0';updateColor();});updateColor();
+
+/* Module 05 */
+let linkSigns=[1,1];
+function updateLinks(){
+  document.querySelectorAll('[data-link-count]').forEach(b=>{b.classList.toggle('active',Number(b.dataset.linkCount)===linkSigns.length);b.setAttribute('aria-pressed',String(Number(b.dataset.linkCount)===linkSigns.length));});
+  $('link-diagram').innerHTML=braidSVG(braidWord(linkSigns));
+  const total=linkSigns.reduce((a,b)=>a+b,0),lk=total/2;
+  $('link-signs').textContent=linkSigns.map(v=>v>0?'+1':'−1').join('  ');
+  $('link-sum').textContent=fmtSigned(total);$('link-value').textContent=fmtSigned(lk);
+  const name=lk===0?'Unlink (in this braid family)':Math.abs(lk)===1?'Hopf link':'Two-component torus link';
+  $('link-type').textContent=name;
+  $('link-message').textContent=lk===0?'The opposite twists cancel in this two-strand braid, producing two separate unlinked circles. Other types of link with linking number zero can remain linked.':`The two oriented closed components have linking number ${fmtSigned(lk)}. Switching one crossing changes the sum by two and Lk by one.`;
+  $('link-buttons').innerHTML=linkSigns.map((s,i)=>`<button type="button" data-link-switch="${i}" aria-label="Switch crossing ${i+1}">Crossing ${i+1}: ${s===1?'+':'−'} ↕</button>`).join('');
+  $('link-buttons').querySelectorAll('[data-link-switch]').forEach(b=>b.addEventListener('click',()=>{linkSigns[Number(b.dataset.linkSwitch)]*=-1;updateLinks();}));
+}
+document.querySelectorAll('[data-link-count]').forEach(b=>b.addEventListener('click',()=>{linkSigns=Array(Number(b.dataset.linkCount)).fill(1);updateLinks();}));updateLinks();
+
+/* Module 07: exact graph percolation / connected-unit loss calculation. */
+const MAX_EDGES=10;
+const graphState={n:5,preset:'chain',edges:[],q:.5,generations:12,observed:null,predicted:0};
+function sortedPair(a,b){return a<b?[a,b]:[b,a];}
+function makePreset(n,name){
+  let edges=[];
+  const push=(a,b)=>{if(a!==b)edges.push(sortedPair(a,b));};
+  if(name==='pairs')for(let i=0;i+1<n;i+=2)push(i,i+1);
+  if(name==='chain'||name==='ring')for(let i=0;i<n-1;i++)push(i,i+1);
+  if(name==='ring'&&n>2)push(n-1,0);
+  if(name==='star')for(let i=1;i<n;i++)push(0,i);
+  if(name==='triangle'&&n>=3){push(0,1);push(1,2);push(0,2);}
+  return edges;
+}
+function numberComponents(n,edges,mask=null){
+  const parent=Array.from({length:n},(_,i)=>i);
+  const find=(v)=>{while(parent[v]!==v){parent[v]=parent[parent[v]];v=parent[v];}return v;};
+  edges.forEach(([a,b],i)=>{if(mask!==null&&!(mask&(1<<i)))return;const x=find(a),y=find(b);if(x!==y)parent[x]=y;});
+  const roots=Array.from({length:n},(_,i)=>find(i));
+  return {count:new Set(roots).size,roots};
+}
+function exactProbability(n,edges,q){
+  const m=edges.length,all=1<<m;
+  let value=0;
+  for(let mask=0;mask<all;mask++){
+    let retained=0;
+    for(let i=0;i<m;i++)if(mask&(1<<i))retained++;
+    const weight=Math.pow(1-q,retained)*Math.pow(q,m-retained);
+    if(weight>0)value+=weight*Math.pow(.5,numberComponents(n,edges,mask).count);
+  }
+  return value;
+}
+function percent(x,digits=2){return (100*x).toFixed(digits)+'%';}
+function populateEdgeSelects(){
+  ['edge-from','edge-to'].forEach(id=>{$(id).innerHTML=Array.from({length:graphState.n},(_,i)=>`<option value="${i}">${i+1}</option>`).join('');});
+  $('edge-from').value='0';$('edge-to').value='1';
+}
+function updateGraphSvg(){
+  const {n,edges}=graphState;const {roots}=numberComponents(n,edges);
+  const distinct=[...new Set(roots)];
+  const points=Array.from({length:n},(_,i)=>{const angle=-Math.PI/2+2*Math.PI*i/n;return {x:200+119*Math.cos(angle),y:171+114*Math.sin(angle)};});
+  let out='<svg viewBox="0 0 400 345" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+  out+='<circle cx="200" cy="171" r="125" stroke="#f0e3fb" fill="none" stroke-dasharray="3 8"/>';
+  for(const [a,b] of edges){const A=points[a],B=points[b];out+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#b590ce" stroke-width="5" stroke-linecap="round"/>`;}
+  for(let i=0;i<n;i++){const p=points[i],color=palette[distinct.indexOf(roots[i])%palette.length];out+=`<circle cx="${p.x}" cy="${p.y}" r="23" fill="${color}" stroke="white" stroke-width="4"/><text x="${p.x}" y="${p.y+5}" text-anchor="middle" fill="white" font-size="16" font-weight="800" font-family="system-ui">${i+1}</text>`;}
+  out+='</svg>';$('plasmid-graph').innerHTML=out;
+  $('edge-list').innerHTML=edges.length?edges.map(([a,b],i)=>`<button type="button" data-remove-edge="${i}" aria-label="Remove link between plasmid ${a+1} and ${b+1}">${a+1}—${b+1} ×</button>`).join(''):'<span class="no-edges">No link constraints yet. All copies segregate separately.</span>';
+  $('edge-list').querySelectorAll('[data-remove-edge]').forEach(btn=>btn.addEventListener('click',()=>{graphState.edges.splice(Number(btn.dataset.removeEdge),1);$('graph-preset').value='none';graphState.preset='custom';$('edge-warning').textContent='';updateModel();}));
+}
+function generationChart(){
+  const p=graphState.predicted,g=graphState.generations,w=650,h=215;
+  const xy=t=>[45+(w-68)*t/g,25+145*(1-Math.pow(1-p,t))];
+  const coords=Array.from({length:g+1},(_,t)=>xy(t));
+  const poly=coords.map(([x,y])=>`${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+  const [fx,fy]=coords[coords.length-1];
+  $('generation-plot').innerHTML=`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="45" y1="25" x2="45" y2="170" stroke="#b8a4c8"/><line x1="45" y1="170" x2="${w-20}" y2="170" stroke="#b8a4c8"/><line x1="45" y1="97.5" x2="${w-20}" y2="97.5" stroke="#f1e4fa" stroke-dasharray="5 7"/><text x="35" y="30" font-size="12" fill="#9583a6" text-anchor="end">100%</text><text x="35" y="101" font-size="12" fill="#9583a6" text-anchor="end">50%</text><text x="35" y="173" font-size="12" fill="#9583a6" text-anchor="end">0%</text><polyline points="${poly}" stroke="#117f79" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${fx}" cy="${fy}" r="6" fill="#e88162" stroke="white" stroke-width="2"/><text x="45" y="190" font-size="12" fill="#9583a6">0</text><text x="${w-23}" y="190" font-size="12" fill="#9583a6" text-anchor="end">${g}</text><text x="${w/2}" y="211" font-size="12" fill="#9583a6" text-anchor="middle">Generations</text></svg>`;
+  $('generation-label').textContent=String(g);
+  const retained=Math.pow(1-p,g);
+  $('generation-result').textContent=`Under the fixed-distribution reset assumption, predicted retention in a chosen lineage after ${g} generation${g===1?'':'s'}: (1 − ${p.toFixed(5)})^${g} = ${percent(retained)}.`;
+}
+function updateModel(){
+  const st=graphState;
+  updateGraphSvg();
+  $('stat-n').textContent=String(st.n);$('stat-m').textContent=String(st.edges.length);
+  const p=exactProbability(st.n,st.edges,st.q);
+  st.predicted=p;st.observed=null;
+  $('stat-p').textContent=percent(p);$('stat-any').textContent=percent(2*p);
+  $('q-label').textContent=`${Math.round(st.q*100)}%`;
+  $('exact-bar').style.width=percent(p,3);
+  $('exact-chart-label').textContent=percent(p);
+  $('sim-bar').style.width='0%';$('sim-chart-label').textContent='Not run';
+  $('sim-status').textContent='Prediction updated. Run the Monte Carlo experiment to compare simulation and exact calculation.';
+  const m=st.edges.length,components=numberComponents(st.n,st.edges).count,forest=m===st.n-components;
+  $('forest-insight').innerHTML=forest?`<strong>This graph is a forest.</strong> Its exact probability simplifies to 2<sup>−${st.n}</sup>(2 − q)<sup>${m}</sup>, because each retained forest edge reduces the number of components by one.`:'<strong>This graph has a cycle.</strong> Some retained edges can become redundant for connectivity. The simple forest expression no longer applies; exact subset enumeration handles this.';
+  $('formula-special').innerHTML=forest?`<strong>Your current forest:</strong> P<sub>loss</sub>(q) = 2<sup>−${st.n}</sup>(2−q)<sup>${m}</sup>. Because a forest with r retained edges has K = ${st.n} − r components, independent edge retention yields this closed form.`:'<strong>Your current cyclic graph:</strong> use the subset formula above. Counting edges alone is not enough to know the number of components when cycles occur.';
+  generationChart();
+}
+function resetModel(){graphState.n=5;graphState.preset='chain';graphState.edges=makePreset(5,'chain');graphState.q=.5;graphState.generations=12;$('n-copies').value='5';$('graph-preset').value='chain';$('resolution-q').value='50';$('generation-range').value='12';$('edge-warning').textContent='';populateEdgeSelects();updateModel();}
+$('n-copies').addEventListener('change',e=>{graphState.n=Number(e.target.value);graphState.edges=makePreset(graphState.n,$('graph-preset').value);$('edge-warning').textContent='';populateEdgeSelects();updateModel();});
+$('graph-preset').addEventListener('change',e=>{graphState.preset=e.target.value;graphState.edges=makePreset(graphState.n,graphState.preset);$('edge-warning').textContent='';updateModel();});
+$('resolution-q').addEventListener('input',e=>{graphState.q=Number(e.target.value)/100;updateModel();});
+$('add-edge').addEventListener('click',()=>{
+  const a=Number($('edge-from').value),b=Number($('edge-to').value),pair=sortedPair(a,b);
+  let msg='';
+  if(a===b)msg='Choose two different plasmid copies.';
+  else if(graphState.edges.some(([x,y])=>x===pair[0]&&y===pair[1]))msg='That link is already present.';
+  else if(graphState.edges.length>=MAX_EDGES)msg=`For fast exact enumeration, this lab allows at most ${MAX_EDGES} candidate edges.`;
+  if(msg){$('edge-warning').textContent=msg;return;}
+  graphState.edges.push(pair);graphState.preset='custom';$('graph-preset').value='none';$('edge-warning').textContent='';updateModel();
+});
+$('run-simulation').addEventListener('click',()=>{
+  let losses=0;const trials=10000,{n,edges,q}=graphState;
+  for(let t=0;t<trials;t++){
+    let mask=0;
+    for(let i=0;i<edges.length;i++)if(Math.random()>=q)mask|=1<<i;
+    const k=numberComponents(n,edges,mask).count;
+    // Independent fair assignment of the K units to a specified daughter.
+    let lost=true;for(let unit=0;unit<k;unit++)if(Math.random()<.5){lost=false;break;}
+    if(lost)losses++;
+  }
+  const observed=losses/trials,expected=graphState.predicted;
+  graphState.observed=observed;
+  $('sim-bar').style.width=percent(observed,3);
+  $('sim-chart-label').textContent=percent(observed);
+  const se=Math.sqrt(expected*(1-expected)/trials);
+  $('sim-status').textContent=`Observed ${losses} plasmid-free chosen daughters in ${trials.toLocaleString()} divisions (${percent(observed)}); exact prediction ${percent(expected)}. Expected Monte Carlo standard error ≈ ${percent(se)} (percentage points). This is numerical verification of the toy model, not biological validation.`;
+});
+$('export-sweep').addEventListener('click',()=>{
+  const {n,edges}=graphState;
+  const header='n_copies,edge_count,edges,probability_resolution_q,exact_loss_chosen_daughter,exact_any_daughter_loss,independent_copy_baseline_chosen_daughter';
+  const rows=[header];
+  for(let i=0;i<=20;i++){
+    const q=i/20,p=exactProbability(n,edges,q);
+    rows.push([n,edges.length,'"'+edges.map(([a,b])=>`${a+1}-${b+1}`).join(';')+'"',q.toFixed(2),p.toFixed(10),(2*p).toFixed(10),Math.pow(.5,n).toFixed(10)].join(','));
+  }
+  const blob=new Blob([rows.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`knotlab_plasmid_n${n}_${edges.length}edges_q_sweep.csv`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+$('generation-range').addEventListener('input',e=>{graphState.generations=Number(e.target.value);generationChart();});
+$('reset-graph').addEventListener('click',resetModel);
+resetModel();
+
+</script>
+<script>
+/* KNOT LAB — 3D Studio v2.1. Browser-native WebGL; no external libraries or network. */
+(()=>{
+'use strict';
+const byId=id=>document.getElementById(id),TAU=Math.PI*2;
+const V={
+ add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],
+ sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],
+ mul:(a,n)=>[a[0]*n,a[1]*n,a[2]*n],
+ dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+ cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
+ len:a=>Math.hypot(a[0],a[1],a[2]),
+ norm:a=>{const d=Math.hypot(...a)||1;return a.map(x=>x/d)},
+ rot:(v,axis,angle)=>{const c=Math.cos(angle),s=Math.sin(angle),cr=V.cross(axis,v),d=V.dot(axis,v);return [v[0]*c+cr[0]*s+axis[0]*d*(1-c),v[1]*c+cr[1]*s+axis[1]*d*(1-c),v[2]*c+cr[2]*s+axis[2]*d*(1-c)];}
+};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const colors={teal:hex('#8945c9'),coral:hex('#f0569f'),gold:hex('#dc8d40'),blue:hex('#627bd2'),purple:hex('#af60d8'),mint:hex('#c178ce'),gray:hex('#a995ba'),bright:hex('#7d41b4')};
+const SCENES={
+  unknot:['Unknot','A single simple circle'],trefoil:['Trefoil knot','A nontrivial 3-crossing knot'],figure8:['Figure-eight knot','The simplest 4-crossing knot'],cinquefoil:['Cinquefoil knot','The torus knot T(2,5)'],
+  crossing:['Crossing microscope','Which strand passes over?'],move1:['Type I deformation','A strand acquires a curl'],move2:['Type II deformation','Two crossings cancel'],move3:['Type III comparison','Three strands change projection order'],
+  unlink:['Unlink','Two separate circles'],hopf:['Positive Hopf link','Two interlocked circles'],negative:['Negative Hopf link','Opposite linking handedness'],solomon:['Solomon link','Two components linked twice'],
+  dna:['DNA catenane','Two stylized linked plasmid molecules'],decatenated:['Decatenated DNA','Two separate plasmids'],network:['Plasmid constraint graph','Spatial graph of inheritance constraints'],landscape:['Probability landscape','Exact forest-model predictions']
+};
+const modules={
+ welcome:['trefoil','hopf','dna'],knots:['unknot','trefoil','figure8','cinquefoil','hopf'],crossings:['crossing','trefoil'],moves:['move1','move2','move3'],coloring:['trefoil','figure8'],linking:['unlink','hopf','negative','solomon'],biology:['dna','decatenated','trefoil'],model:['network','hopf','landscape'],research:['landscape','network','solomon']
+};
+const DEFAULT={welcome:'trefoil',knots:'trefoil',crossings:'crossing',moves:'move2',coloring:'trefoil',linking:'hopf',biology:'dna',model:'network',research:'landscape'};
+let division=null,divPhase=0;
+let activeModule='welcome',scene='trefoil',spin=false,dna=false,miniVisible=false,reverse=false,gap=.55,move=.78,selection=null,landN=4,landQ=.5,lastModelStamp='',dirty=true,sceneDirty=true,animationId=0;
+let yaw=.52,pitch=.48,radius=7.9,pan=[0,0,0],paths=[],mesh=null,gridPositions=[],lastProjection=0;
+const markup=`<div class="k3-shell" id="k3-shell">
+ <div class="k3-toolbar"><div class="k3-toolbar-label"><i class="k3-toolbar-dot"></i> SPATIAL EXPLORER · LIVE 3D</div><label>Object <select id="k3-scene-select" aria-label="Choose a 3D object"></select></label></div>
+ <div class="k3-main">
+ <div class="k3-stage"><canvas id="k3-canvas" class="k3-canvas" tabindex="0" role="img" aria-label="Interactive 3D knot viewer. Drag to orbit, scroll to zoom. Keyboard: arrow keys rotate, plus and minus zoom."></canvas><div class="k3-gradient"></div>
+ <div class="k3-viewport-head"><span id="k3-scenechip" class="k3-chip bright">THREE-DIMENSIONAL</span><span id="k3-camerachip" class="k3-chip">ORBIT CAMERA</span></div>
+ <div class="k3-mini" id="k3-mini"><canvas id="k3-projection" aria-label="Two-dimensional projection of current three-dimensional view"></canvas><span id="k3-proj-caption">Projected plane diagram</span></div>
+ <div class="k3-viewport-bottom"><span id="k3-gesture"><strong>Drag</strong> rotate · <strong>Scroll/pinch</strong> zoom · <strong>Double-click</strong> reset</span><span id="k3-viewport-label">Actual 3D geometry</span></div></div>
+ <aside class="k3-interact"><div class="k3-scene-tabs" id="k3-scene-tabs"></div><span class="small-label" id="k3-subtitle">SCENE NOTES</span><h3 id="k3-title">Trefoil knot</h3><p id="k3-description"></p><div class="k3-readout"><strong id="k3-value"></strong><span id="k3-value-label"></span></div><div class="k3-edu" id="k3-math"></div><div class="k3-controlpanel" id="k3-context-controls"></div><p class="k3-lesson-msg" id="k3-warning"></p></aside></div>
+ <div class="k3-actions"><button id="k3-front" type="button" title="Look straight at the x-y projection">◎ Front view</button><button id="k3-side" type="button">◧ Side view</button><button id="k3-home" type="button">↺ Reset camera</button><button id="k3-spin" type="button" aria-pressed="false">▶ Auto rotate</button><button id="k3-dna" type="button" aria-pressed="false">☷ DNA helix</button><button id="k3-projection-toggle" type="button" aria-pressed="false">▣ 2D projection</button><button id="k3-png" type="button">↓ Save PNG</button><button id="k3-obj" type="button">↓ Export 3D OBJ</button></div>
+ <div class="k3-sr" id="k3-announcement" aria-live="polite"></div></div>`;
+const studioWrap=document.createElement('div');studioWrap.innerHTML=markup;
+const studio=studioWrap.firstElementChild;
+document.body.append(studio); // Register all controls before reparenting into the active lesson.
+const view=studio.querySelector('#k3-canvas');const projection=studio.querySelector('#k3-projection');
+let gl=null,prog=null,loc=null,fallback2d=null;
+function activateRenderer(){
+ try{gl=view.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:true,depth:true});}catch(_){gl=null;}
+ if(!gl){fallback2d=view.getContext('2d');byId('k3-gesture').textContent='3D software fallback: drag to orbit and scroll to zoom.';return;}
+ const vs=`attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;uniform mat4 uPV;varying vec3 vP;varying vec3 vN;varying vec3 vC;void main(){vP=aP;vN=aN;vC=aC;gl_Position=uPV*vec4(aP,1.0);}`;
+ const fs=`precision mediump float;varying vec3 vP;varying vec3 vN;varying vec3 vC;uniform vec3 uEye;void main(){vec3 n=normalize(vN);vec3 L=normalize(vec3(-0.55,0.8,1.4));float lambert=max(0.0,dot(n,L));vec3 H=normalize(L+normalize(uEye-vP));float s=pow(max(0.0,dot(n,H)),24.0);float rim=pow(1.0-abs(dot(n,normalize(uEye-vP))),2.0);vec3 col=vC*(0.45+0.60*lambert)+vec3(0.27)*s+vC*rim*0.2;gl_FragColor=vec4(min(col,vec3(1.0)),1.0);}`;
+ function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+ try{prog=gl.createProgram();gl.attachShader(prog,compile(gl.VERTEX_SHADER,vs));gl.attachShader(prog,compile(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);loc={p:gl.getAttribLocation(prog,'aP'),n:gl.getAttribLocation(prog,'aN'),c:gl.getAttribLocation(prog,'aC'),pv:gl.getUniformLocation(prog,'uPV'),eye:gl.getUniformLocation(prog,'uEye')};gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);}
+ catch(err){console.warn('WebGL shader failed; using 2D canvas renderer:',err);gl=null;fallback2d=view.getContext('2d');}
+}
+const M={
+ perspective(fovy,aspect,near,far){const f=1/Math.tan(fovy/2),nf=1/(near-far);return [f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0];},
+ look(eye,target){const z=V.norm(V.sub(eye,target)),x=V.norm(V.cross([0,1,0],z)),y=V.cross(z,x);return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-V.dot(x,eye),-V.dot(y,eye),-V.dot(z,eye),1];},
+ mul(a,b){const c=Array(16).fill(0);for(let col=0;col<4;col++)for(let row=0;row<4;row++)for(let k=0;k<4;k++)c[col*4+row]+=a[k*4+row]*b[col*4+k];return c;},
+ project(mat,p){const x=p[0],y=p[1],z=p[2],w=mat[3]*x+mat[7]*y+mat[11]*z+mat[15];if(w<=0.001)return null;return [(mat[0]*x+mat[4]*y+mat[8]*z+mat[12])/w,(mat[1]*x+mat[5]*y+mat[9]*z+mat[13])/w,(mat[2]*x+mat[6]*y+mat[10]*z+mat[14])/w];}
+};
+function cam(){const eye=[pan[0]+radius*Math.sin(yaw)*Math.cos(pitch),pan[1]+radius*Math.sin(pitch),pan[2]+radius*Math.cos(yaw)*Math.cos(pitch)];const rect=view.getBoundingClientRect(),aspect=Math.max(.3,rect.width/Math.max(rect.height,1)),pv=M.mul(M.perspective(.73,aspect,.08,100),M.look(eye,pan));return {eye,pv};}
+function frames(points,closed){
+ const n=points.length,ts=[];for(let i=0;i<n;i++){const a=points[(i-1+n)%n],b=points[(i+1)%n];let t=closed?V.sub(b,a):V.sub(points[Math.min(i+1,n-1)],points[Math.max(i-1,0)]);ts.push(V.norm(t));}
+ let normal=V.norm(V.cross(Math.abs(ts[0][1])>.85?[0,0,1]:[0,1,0],ts[0]));const ns=[normal];
+ for(let i=1;i<= (closed?n:n-1);i++){const prev=ts[i-1],cur=ts[i%n],axis=V.cross(prev,cur),len=V.len(axis);if(len>1e-8)normal=V.rot(normal,V.mul(axis,1/len),Math.atan2(len,V.dot(prev,cur)));normal=V.norm(V.sub(normal,V.mul(cur,V.dot(normal,cur))));ns.push(normal);}
+ if(closed){const t=ts[0],start=ns[0],end=ns[n],d=Math.atan2(V.dot(t,V.cross(end,start)),V.dot(end,start));for(let i=0;i<=n;i++)ns[i]=V.rot(ns[i],ts[i%n],d*i/n);}
+ return {t:ts,n:ns,b:ns.map((v,i)=>V.norm(V.cross(ts[i%n],v)))};
+}
+class MeshBuilder{
+ constructor(){this.verts=[];this.idx=[];this.samples=[];}
+ vertex(pos,norm,color){const i=this.verts.length/9;this.verts.push(...pos,...norm,...color);return i;}
+ triangle(a,b,c){this.idx.push(a,b,c);}
+ tube(points,radius,color,closed=true,sides=11){if(points.length<2)return;const f=frames(points,closed),N=points.length,count=N+(closed?1:0),start=this.verts.length/9;
+  for(let i=0;i<count;i++){const k=i%N,p=points[k],nr=f.n[i],bn=f.b[i];for(let j=0;j<sides;j++){const a=j*TAU/sides,normal=V.add(V.mul(nr,Math.cos(a)),V.mul(bn,Math.sin(a)));this.vertex(V.add(p,V.mul(normal,radius)),normal,color);}}
+  for(let i=0;i<count-1;i++)for(let j=0;j<sides;j++){const a=start+i*sides+j,b=start+(i+1)*sides+j,c=start+(i+1)*sides+(j+1)%sides,d=start+i*sides+(j+1)%sides;this.triangle(a,b,c);this.triangle(a,c,d);}
+ }
+ sphere(c,r,color,lat=11,lon=16){const start=this.verts.length/9;for(let i=0;i<=lat;i++){const v=Math.PI*i/lat;for(let j=0;j<=lon;j++){const u=TAU*j/lon,n=[Math.cos(u)*Math.sin(v),Math.cos(v),Math.sin(u)*Math.sin(v)];this.vertex(V.add(c,V.mul(n,r)),n,color);}}for(let i=0;i<lat;i++)for(let j=0;j<lon;j++){const a=start+i*(lon+1)+j,b=a+lon+1;this.triangle(a,b,a+1);this.triangle(a+1,b,b+1);}}
+ arrow(p,t,color){const axis=V.norm(t),base=V.sub(p,V.mul(axis,.16)),tip=V.add(p,V.mul(axis,.20));let u=V.norm(V.cross(axis,Math.abs(axis[1])>.8?[1,0,0]:[0,1,0])),v=V.norm(V.cross(axis,u));const offset=this.verts.length/9;for(let i=0;i<12;i++){const a=i*TAU/12,n=V.add(V.mul(u,Math.cos(a)),V.mul(v,Math.sin(a)));this.vertex(V.add(base,V.mul(n,.15)),V.norm(V.add(n,V.mul(axis,.25))),color);}const tipI=this.vertex(tip,axis,color);for(let i=0;i<12;i++)this.triangle(offset+i,offset+(i+1)%12,tipI);}
+ surface(nq,nn,fn){const start=this.verts.length/9;for(let j=0;j<=nn;j++)for(let i=0;i<=nq;i++){const d=fn(i/nq,j/nn);this.vertex(d.pos,d.normal,d.color);}for(let j=0;j<nn;j++)for(let i=0;i<nq;i++){const a=start+j*(nq+1)+i,b=a+nq+1;this.triangle(a,b,a+1);this.triangle(a+1,b,b+1);}}
+ finish(){return {verts:new Float32Array(this.verts),idx:new Uint16Array(this.idx)};}
+}
+function makeCurve(fn,n=240){return Array.from({length:n},(_,i)=>fn(TAU*i/n));}
+const circle=(cx,cy,cz,r,plane='xy')=>makeCurve(t=>plane==='xy'?[cx+r*Math.cos(t),cy+r*Math.sin(t),cz]:plane==='xz'?[cx+r*Math.cos(t),cy,cz+r*Math.sin(t)]:[cx,cy+r*Math.cos(t),cz+r*Math.sin(t)]);
+function torusKnot(p,q,phase=0,R=1.42,r=.53){return makeCurve(t=>[(R+r*Math.cos(q*t+phase))*Math.cos(p*t),(R+r*Math.cos(q*t+phase))*Math.sin(p*t),r*Math.sin(q*t+phase)],300);}
+function linkCurves(q=1){return [torusKnot(1,-q,0,1.46,.62),torusKnot(1,-q,Math.PI,1.46,.62)];}
+function figure8(){return makeCurve(t=>{const r=1.55+.53*Math.cos(2*t);return [r*Math.cos(3*t)*.73,r*Math.sin(3*t)*.73,.76*Math.sin(4*t)];},360);}
+function unlinkCurves(){return [circle(-1.35,0,0,1.05),circle(1.35,0,0,1.05)];}
+// Midpoint quadrature of Gauss's calculus integral. This is an approximation, never a topological proof.
+function gaussLink(a,b,N=200){const resample=(path,n)=>Array.from({length:n},(_,i)=>path[Math.floor(i*path.length/n)%path.length]);const A=resample(a,N),B=resample(b,N);let sum=0;for(let i=0;i<N;i++){const a0=A[i],a1=A[(i+1)%N],da=V.sub(a1,a0),am=V.mul(V.add(a0,a1),.5);for(let j=0;j<N;j++){const b0=B[j],b1=B[(j+1)%N],db=V.sub(b1,b0),bm=V.mul(V.add(b0,b1),.5),r=V.sub(am,bm),d=V.len(r);if(d>1e-5)sum+=V.dot(V.cross(da,db),r)/(d*d*d);}}return sum/(4*Math.PI);}
+function dnaRibbons(b,center,colorA,colorB){const f=frames(center,true),n=center.length,turns=16,railA=[],railB=[];for(let i=0;i<n;i++){const a=TAU*turns*i/n,offset=V.add(V.mul(f.n[i],.096*Math.cos(a)),V.mul(f.b[i],.096*Math.sin(a)));railA.push(V.add(center[i],offset));railB.push(V.sub(center[i],offset));}
+ b.tube(railA,.044,colorA,true,8);b.tube(railB,.044,colorB,true,8);
+ for(let k=0;k<52;k++){const i=Math.floor(k*n/52),j=(i+Math.floor(n/2))%n;const a=railA[i],c=railB[i];b.tube([a,c],.018,colors.gray,false,5);}
+}
+function addCurve(b,points,color,closed=true,showArrow=true){paths.push({points,closed,color});if(dna&&closed){dnaRibbons(b,points,color,colors.gold);}else{b.tube(points,closed ? .104 : .085,color,closed,12);}if(showArrow&&closed){const i=Math.round(points.length*.17),t=V.sub(points[(i+2)%points.length],points[(i-2+points.length)%points.length]);b.arrow(points[i],t,color);}}
+function crossingScene(b){const h=gap*.8,steps=100,A=[],B=[];for(let i=0;i<=steps;i++){const t=-2.3+4.6*i/steps,v=Math.exp(-2.7*t*t);A.push([t,0,reverse?-h*v:h*v]);B.push([0,t,reverse?h*v:-h*v]);}addCurve(b,A,colors.teal,false,false);addCurve(b,B,colors.coral,false,false);b.sphere([0,0,0],.055,colors.gray);}
+function movesScene(b){const s=move,N=210;const strands=[];
+ if(scene==='move1'){const A=[];for(let i=0;i<=N;i++){const t=-2.35+4.7*i/N,g=Math.exp(-t*t*1.25);A.push([t+1.05*s*g*Math.sin(4.8*t),.78*s*g*Math.cos(4.8*t),.44*s*g*Math.sin(4.8*t+.7)]);}strands.push(A);}
+ if(scene==='move2'){for(let k=0;k<2;k++){const pts=[];for(let i=0;i<=N;i++){const t=-2.3+4.6*i/N,g=Math.exp(-t*t*1.3),a=(k===0?1:-1);pts.push([t,a*(.72-1.1*s*g*Math.cos(2.5*t)),a*.24*g]);}strands.push(pts);}}
+ if(scene==='move3'){// Two equivalent 3-strand braid pictures; slider chooses a representative, not a continuous isotopy certificate.
+  const word=s<.5?[0,1,0]:[1,0,1],lanes=[-1.05,0,1.05],strandsLocal=[[],[],[]],current=[0,1,2];
+  for(let step=0;step<=N;step++){const u=3.4*step/N,segment=Math.min(2,Math.floor(u/1.133333)),local=(u-segment*1.133333)/1.133333,at=word[segment];const perm=current.slice();let position=[0,1,2];for(let k=0;k<segment;k++){const v=word[k],tmp=position[v];position[v]=position[v+1];position[v+1]=tmp;}
+   for(let pos=0;pos<3;pos++){let y=lanes[pos],z=pos===at?.4:pos===at+1?-.4:0;if(pos===at||pos===at+1){const smooth=Math.sin(Math.PI*Math.min(1,Math.max(0,local))/2)**2;const target=pos===at?pos+1:pos-1;y=lanes[pos]*(1-smooth)+lanes[target]*smooth;z=(pos===at?1:-1)*.35*Math.sin(Math.PI*local);}const id=position[pos];strandsLocal[id].push([-2.1+4.2*step/N,y,z]);}
+  }strands.push(...strandsLocal);
+ }
+ strands.forEach((p,i)=>addCurve(b,p,[colors.teal,colors.coral,colors.gold][i],false,false));
+}
+function graphPoints(n){return Array.from({length:n},(_,i)=>{const a=TAU*i/n-Math.PI/2;return [1.6*Math.cos(a),1.6*Math.sin(a),.45*Math.sin(2*a)];});}
+function networkScene(b){
+ const st=graphState,original=graphPoints(st.n),info=numberComponents(st.n,st.edges),roots=[...new Set(info.roots)];
+ const positions=division?original.map((p,i)=>V.add(V.mul(p,1-divPhase),V.mul(division.targets[i],divPhase))):original;
+ gridPositions=positions;
+ if(division&&divPhase>.06){
+  // Cell outlines are schematic visual cues, not mechanically simulated membranes.
+  b.tube(circle(-1.55,0,-.35,1.15),.021,colors.blue,true,8);
+  b.tube(circle(1.55,0,-.35,1.15),.021,colors.purple,true,8);
+ }
+ st.edges.forEach(([a,bb],edgeIndex)=>{
+  if(division&&divPhase>.7&&!(division.mask&(1<<edgeIndex)))return;
+  const p=positions[a],q=positions[bb],mid=V.mul(V.add(p,q),.5),curve=[];
+  const bump=V.add(mid,[0,0,division?.24:.58]);
+  for(let k=0;k<=44;k++){const t=k/44,one=V.mul(p,(1-t)*(1-t)),two=V.mul(bump,2*t*(1-t)),three=V.mul(q,t*t);curve.push(V.add(V.add(one,two),three));}
+  b.tube(curve,.043,colors.gray,false,8);
+ });
+ positions.forEach((p,i)=>{const color=division&&divPhase>.22?(division.assign[i]===0?colors.blue:colors.purple):[colors.teal,colors.coral,colors.gold,colors.blue,colors.purple,colors.mint][roots.indexOf(info.roots[i])%6];b.sphere(p,selection===i?.24:.18,color);});
+}
+function sampleDivision(){
+ const st=graphState;let mask=0;
+ st.edges.forEach((_,i)=>{if(Math.random()>=st.q)mask|=1<<i;});
+ const {roots}=numberComponents(st.n,st.edges,mask),unique=[...new Set(roots)];
+ const unitDaughter=new Map(unique.map(v=>[v,Math.random()<.5?0:1]));
+ const assign=roots.map(v=>unitDaughter.get(v)),counts=[assign.filter(x=>x===0).length,assign.filter(x=>x===1).length];
+ const targets=assign.map((side,i)=>{const belonging=assign.map((v,j)=>v===side?j:-1).filter(v=>v>=0),k=belonging.indexOf(i),t=TAU*k/Math.max(3,belonging.length);return [side===0?-1.55+.68*Math.cos(t):1.55+.68*Math.cos(t),.64*Math.sin(t),.15+.18*Math.cos(2*t)];});
+ division={mask,roots,assign,counts,targets,k:unique.length};divPhase=1;selection=null;
+}
+
+const forestLoss=(n,q)=>Math.pow(2,-n)*Math.pow(2-q,n-1);
+function landscapeScene(b){const x=q=>(q-.5)*4.3,z=n=>(n-4.5)*.58,y=p=>-.9+p*5.2;
+ function col(p){const k=Math.min(1,p/.5);return [.08+.78*k,.7-.3*k,.79-.58*k];}
+ b.surface(48,35,(i,j)=>{const n=1+7*j,q=i,p=forestLoss(n,q),dq=(-Math.log(2-q)*(n-1))*p,dp=(Math.log(2-q)-Math.log(2))*p;return {pos:[x(q),y(p),z(n)],normal:V.norm([-dq*5.2/4.3,1,-dp*5.2/.58]),color:col(p)};});
+ for(let n=1;n<=8;n++){let curve=[];for(let j=0;j<=64;j++){const q=j/64;curve.push([x(q),y(forestLoss(n,q))+.018,z(n)]);}b.tube(curve,.018,colors.bright,false,6);for(let q=0;q<=1.001;q+=.25)b.sphere([x(q),y(forestLoss(n,q))+.03,z(n)],.053,colors.gold,7,9);}
+ const selectedP=forestLoss(landN,landQ);b.sphere([x(landQ),y(selectedP)+.04,z(landN)],.17,colors.coral,12,14);
+ const ax=colors.gray; b.tube([[-2.45,-1,-2.35],[2.42,-1,-2.35]],.024,ax,false,5);b.tube([[-2.4,-1,-2.35],[-2.4,2,-2.35]],.024,ax,false,5);b.tube([[-2.4,-1,-2.35],[-2.4,-1,2.35]],.024,ax,false,5);
+ for(let i=0;i<=4;i++){const px=x(i/4);b.tube([[px,-1,-2.35],[px,-1,2.3]],.008,colors.gray,false,5);}
+}
+function buildScene(){paths=[];gridPositions=[];const b=new MeshBuilder();
+ if(scene==='unknot')addCurve(b,circle(0,0,0,1.55),colors.teal);
+ if(scene==='trefoil')addCurve(b,torusKnot(2,3),colors.teal);
+ if(scene==='figure8')addCurve(b,figure8(),colors.teal);
+ if(scene==='cinquefoil')addCurve(b,torusKnot(2,5),colors.teal);
+ if(['hopf','negative','solomon','dna'].includes(scene)){const components=linkCurves(scene==='solomon'?2:scene==='negative'?-1:1);components.forEach((c0,i)=>{const c=i===1&&reverse?[...c0].reverse():c0;if(scene==='dna'){dnaRibbons(b,c,i===0?colors.teal:colors.coral,i===0?colors.gold:colors.blue);paths.push({points:c,color:i===0?colors.teal:colors.coral,closed:true});}else addCurve(b,c,i===0?colors.teal:colors.coral);});}
+ if(['unlink','decatenated'].includes(scene)){unlinkCurves().forEach((c,i)=>{if(scene==='decatenated'){dnaRibbons(b,c,i===0?colors.teal:colors.coral,i===0?colors.gold:colors.blue);paths.push({points:c,color:i===0?colors.teal:colors.coral,closed:true});}else addCurve(b,c,i===0?colors.teal:colors.coral);});}
+ if(scene==='crossing')crossingScene(b);
+ if(['move1','move2','move3'].includes(scene))movesScene(b);
+ if(scene==='network')networkScene(b);
+ if(scene==='landscape')landscapeScene(b);
+ if(mesh&&gl){gl.deleteBuffer(mesh.vbo);gl.deleteBuffer(mesh.ibo);}
+ mesh=b.finish();
+ if(gl&&mesh.verts.length){mesh.vbo=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,mesh.vbo);gl.bufferData(gl.ARRAY_BUFFER,mesh.verts,gl.STATIC_DRAW);mesh.ibo=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.ibo);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,mesh.idx,gl.STATIC_DRAW);}
+ sceneDirty=false;dirty=true;lastProjection=0;
+}
+function defaultCamera(which){yaw=which==='crossing'?.56:which==='network'?.5:which==='landscape'?.75:.48;pitch=which==='crossing'?.57:which==='landscape'?.57:.38;radius=which==='landscape'?9.0:which==='network'?6.5:which==='crossing'?7.3:7.8;pan=[0,0,0];}
+function controlsFor(which){
+ if(which==='crossing')return `<div class="k3-ctx-row"><label for="k3-gap">Vertical strand separation: <strong>${gap.toFixed(2)}</strong></label><input id="k3-gap" type="range" min="0" max="100" value="${Math.round(gap*100)}" step="1"></div><div class="k3-ctx-row"><button class="k3-action" data-k3-action="flip">⇄ Switch which strand is over</button></div><p class="k3-minihelp">At zero separation strands intersect: this is <strong>not</strong> an allowed knot deformation.</p>`;
+ if(/^move/.test(which))return `<div class="k3-ctx-row"><label for="k3-move">${which==='move3'?'Compare before and after':'Move progress'}: <strong>${which==='move3'?(move<.5?'Before':'After'):Math.round(move*100)+'%'}</strong></label><input id="k3-move" type="range" min="0" max="100" step="1" value="${Math.round(move*100)}"></div><div class="k3-ctx-row"><button class="k3-action" data-k3-action="moveback">◀ Before</button><button class="k3-action" data-k3-action="moveafter">After ▶</button></div><p class="k3-minihelp">A spatial illustration; the original diagram lab gives the exact planar move.</p>`;
+ if(['hopf','negative','solomon','unlink'].includes(which))return `<div class="k3-ctx-row"><button class="k3-action" data-k3-action="reverse">⇄ ${reverse?'Restore':'Reverse'} second orientation</button></div><p class="k3-minihelp">The physical geometry stays fixed; reversing an orientation changes the <em>sign</em> of linking number. Rotating the camera does not.</p>`;
+ if(['dna','decatenated'].includes(which))return `<div class="k3-ctx-row"><button class="k3-action" data-k3-action="enzyme">${which==='dna'?'✂ Show separated DNA after unlinking':'↶ Show linked DNA before unlinking'}</button></div><p class="k3-minihelp">Changing between states represents a <strong>strand-passage biochemical event</strong>, not a no-cut topological deformation. Helices are schematic.</p>`;
+ if(which==='network')return `<p class="k3-minihelp">${division?'The highlighted two groups show one random division under the graph model.':'<strong>Click a sphere</strong>, then another sphere to toggle a candidate edge. Controls and exact probabilities update in Module 07.'}</p><div class="k3-ctx-row"><button class="k3-action" data-k3-action="divide">◉ Simulate one cell division</button><button class="k3-action" data-k3-action="resetdivision">↺ Return to graph</button></div>${division?`<div class="k3-ctx-row"><label for="k3-phase">Division position: <strong>${Math.round(divPhase*100)}%</strong></label><input id="k3-phase" type="range" min="0" max="100" step="1" value="${Math.round(divPhase*100)}"></div>`:''}<div class="k3-ctx-row"><button class="k3-action" data-k3-action="unselect">Clear selection</button><button class="k3-action" data-k3-action="chain">Reset to chain</button></div>`;
+ if(which==='landscape')return `<div class="k3-ctx-row"><label for="k3-landn">Copy number n: <strong>${landN}</strong></label><input id="k3-landn" type="range" min="1" max="8" step="1" value="${landN}"></div><div class="k3-ctx-row"><label for="k3-landq">Resolution probability q: <strong>${landQ.toFixed(2)}</strong></label><input id="k3-landq" type="range" min="0" max="100" step="1" value="${Math.round(landQ*100)}"></div><p class="k3-minihelp">Click a gold grid point to sample the surface. <strong>n is discrete;</strong> the area between integer rows is visual interpolation only.</p>`;
+ return `<p class="k3-minihelp">Try orbiting to find different 2D crossing diagrams of <em>the same 3D knot</em>. Switch on “2D projection” below to compare.</p>`;
+}
+function panelContent(){
+ const desc={
+ unknot:['One component, no essential crossings.','0','minimum crossings',`A parametrization you already know from calculus:<br><strong>r(t) = (R cos t, R sin t, 0)</strong> for 0 ≤ t ≤ 2π.`,`Even though a projection can look complicated, a circle in 3D is unknotted.`],
+ trefoil:['A single closed curve that cannot be flattened to a circle without cutting or strand passage.','3','minimum crossings',`Torus parametrization: <strong>r(t)=((R+r cos 3t)cos 2t, (R+r cos 3t)sin 2t, r sin 3t)</strong>.`,`Its diagram may have extra crossings from some viewpoints. Minimum crossing number is a knot invariant.`],
+ figure8:['A different one-component knot. It cannot be continuously deformed into a trefoil.','4','minimum crossings',`Example embedding: <strong>r(t)=((a+b cos 2t) cos 3t, (a+b cos 2t) sin 3t, c sin 4t)</strong> (up to coordinate scaling).`,`A 3D shape makes the over/under structure visible; a planar diagram encodes the same information.`],
+ cinquefoil:['A more complicated torus knot with five necessary diagram crossings.','5','minimum crossings',`A (2,5) torus knot uses azimuthal frequency 2 and meridional frequency 5. Both are winding parameters.`,`For a torus knot T(p,q) with coprime p and q, one traverses a single knot component.`],
+ crossing:[`Two spatial curves have the same planar crossing. Their <em>height ordering</em> specifies over/under.`,gap.toFixed(2),'separation slider',`The curves' projections intersect, although in 3D they may be disjoint. A crossing switch exchanges their height ordering.`,`Passing one strand through another would violate ambient isotopy; a physical strand-passage enzyme can change DNA topology.`],
+ move1:['A local strand can develop a curl as its projection changes, while staying in 3D.','I','Reidemeister type',`Type I creates/removes one <em>projected</em> crossing. The number of physical loops remains fixed.`,`This is a schematic spatial deformation, not a proof that every frame is collision-free.`],
+ move2:['Two projected crossings can appear or disappear as a pair.','II','Reidemeister type',`Type II creates or cancels two projected crossings. No cutting or strand passage is required.`,`Because the two strands remain at different depths in this illustration, the change in projection is possible.`],
+ move3:['Slide a strand past a diagram crossing. Compare the two equivalent braid words.','III','Reidemeister type',`The braid relation is <strong>σ₁σ₂σ₁ = σ₂σ₁σ₂</strong>. The original 2D lab shows both words exactly.`,`The slider compares two braid embeddings; intermediate positions here are schematic, not a verified no-intersection movie.`],
+ unlink:['Two components that can be separated in space without cutting.','0','linking number',`The oriented Gauss linking integral gives <strong>Lk = 0</strong> for this unlink.`,`Zero linking number does not, in general, imply an unlink; the Whitehead link is a counterexample.`],
+ hopf:['Two individually unknotted circles form a nontrivial link.','+1','base linking number',`The Gauss integral uses calculus: <strong>Lk = 1/(4π) ∮∮ ((r₁−r₂)·(dr₁×dr₂))/|r₁−r₂|³</strong>.`,`The chosen orientations give +1. Reversing one component reverses the sign, not the geometry.`],
+ negative:['A mirror-handed Hopf link, with the opposite oriented linking number.','−1','base linking number',`Linking number depends on <strong>component orientation</strong>. Its absolute value cannot change under an ambient isotopy.`,`A mirror reflection changes the handedness; rotating a 3D object does not.`],
+ solomon:['Two components each wind twice around the other.','+2','base linking number',`This is the (2,4) torus link with the chosen orientations. Its oriented linking number is <strong>+2</strong>.`,`Use the Gauss integral readout to test that a numerical approximation approaches the integer.`],
+ dna:['Two closed DNA molecules are catenated: distinct circles are topologically linked.','2','plasmid circles',`Every rendered circular DNA molecule has <strong>two stylized helical strands</strong> and rungs. The <em>centerline</em> determines the linking topology between molecules.`,`Biological plasmid loss also depends on copy number, partition systems, enzymes, and kinetics. A picture alone cannot predict loss.`],
+ decatenated:['These two closed DNA molecules are no longer interlinked.','0','inter-plasmid linking',`Decatenation requires changing the topology, typically via <strong>topoisomerase-mediated strand passage</strong> or related mechanisms.`,`We display before/after states rather than animating a forbidden crossing through intact DNA.`],
+ network:['Vertices are plasmid copies; edges are hypothetical unresolved co-segregation constraints.','—','graph connections',`Module 07 computes <strong>E[2<sup>−K</sup>]</strong>, where K is the random number of remaining connected segregation units.`,`This 3D network is an abstract graph, <strong>not</strong> a literal geometric embedding of pairwise DNA catenanes.`],
+ landscape:['A 3D view of how plasmid-loss probability varies with copy number and link-resolution probability.','—','chosen-daughter loss',`For a chain graph, <strong>P<sub>loss</sub>(n,q) = 2<sup>−n</sup>(2−q)<sup>n−1</sup></strong>. Height is predicted loss; horizontal axes are q and n.`,`Only integer n has biological meaning. The continuous color surface is an interpolation between discrete model curves.`]
+ }[scene];
+ byId('k3-title').textContent=SCENES[scene][0];byId('k3-description').innerHTML=desc[0];byId('k3-value').textContent=desc[1];byId('k3-value-label').textContent=desc[2];byId('k3-math').innerHTML=desc[3];byId('k3-warning').innerHTML=desc[4];byId('k3-subtitle').textContent=(scene==='network'||scene==='landscape')?'QUANTITATIVE MODEL':'GEOMETRY AND TOPOLOGY';byId('k3-context-controls').innerHTML=controlsFor(scene);
+ byId('k3-scenechip').textContent=scene==='landscape'?'3D PROBABILITY SURFACE':scene==='network'?'3D GRAPH MODEL':'3D SPATIAL GEOMETRY';
+ if(['hopf','negative','solomon','unlink','dna','decatenated'].includes(scene)){
+  const c=paths.length>=2?paths.map(z=>z.points):scene==='unlink'||scene==='decatenated'?unlinkCurves():linkCurves(scene==='negative'?-1:scene==='solomon'?2:1);
+  const signed=gaussLink(c[0],c[1]);const target=scene==='unlink'||scene==='decatenated'?0:scene==='solomon'?2:scene==='negative'?-1:1;
+  byId('k3-value').textContent=String(Math.round(target*(reverse?-1:1)));
+  byId('k3-value-label').textContent='oriented linking number';
+  byId('k3-math').innerHTML=desc[3]+`<div class="k3-legend"><span><i style="background:#8945c9"></i> Component A</span><span><i style="background:#f0569f"></i> Component B</span></div><div class="k3-readout"><strong>${signed.toFixed(3)}</strong><span>Gauss integral · midpoint approximation</span></div>`;
+ }
+ if(scene==='network'){
+  const st=graphState,k=numberComponents(st.n,st.edges).count;byId('k3-value').textContent=`${(100*st.predicted).toFixed(2)}%`;byId('k3-value-label').textContent='chosen-daughter loss (exact)';byId('k3-math').innerHTML=desc[3]+`<div class="k3-legend"><span>${st.n} copies</span><span>${st.edges.length} candidate edges</span><span>${k} graph components before resolution</span><span>q = ${st.q.toFixed(2)}</span></div>${division?`<p><strong>One simulated division:</strong> ${division.k} retained units, daughter A received ${division.counts[0]} copies and daughter B ${division.counts[1]}. ${division.counts[0]===0?'Daughter A is plasmid-free.':'Daughter A retains plasmids.'} This is one random outcome, not the expectation.</p>`:''}`;
+ }
+ if(scene==='landscape'){byId('k3-value').textContent=(100*forestLoss(landN,landQ)).toFixed(2)+'%';byId('k3-value-label').textContent=`n = ${landN}, q = ${landQ.toFixed(2)}`;}
+ const disabled=['network','landscape','crossing','move1','move2','move3'].includes(scene),helices=['dna','decatenated'].includes(scene);const btn=byId('k3-dna');btn.disabled=disabled||helices;btn.setAttribute('aria-pressed',String(dna||helices));btn.textContent=helices?'☷ DNA helix on':'☷ DNA helix';
+ byId('k3-scene-select').value=scene;
+ byId('k3-scene-tabs').innerHTML=modules[activeModule].map(s=>`<button type="button" data-k3-scene="${s}" aria-pressed="${scene===s}">${SCENES[s][0].replace(' knot','').replace(' link','').replace('Positive ','').replace('Negative ','')}</button>`).join('');
+}
+function setScene(next,reset=true){if(!SCENES[next])return;scene=next;selection=null;division=null;divPhase=0;reverse=false;if(reset)defaultCamera(scene);if(scene==='move3')move=.05;else if(scene.startsWith('move'))move=.78;sceneDirty=true;buildScene();panelContent();byId('k3-announcement').textContent=`Scene loaded: ${SCENES[scene][0]}.`;setDirty();}
+function setActiveModule(id){if(!modules[id])id='welcome';activeModule=id;const mount=byId(`k3-mount-${id}`);if(mount){mount.append(studio);setScene(DEFAULT[id]);requestAnimationFrame(()=>{setDirty();});}}
+function setDirty(){dirty=true;if(!animationId){animationId=requestAnimationFrame(frame);}}
+function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);const r=view.getBoundingClientRect(),w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(view.width!==w||view.height!==h){view.width=w;view.height=h;}return {w,h};}
+function render(){const {w,h}=resize(),{eye,pv}=cam();if(gl){gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);if(mesh&&mesh.idx.length){gl.useProgram(prog);gl.uniformMatrix4fv(loc.pv,false,new Float32Array(pv));gl.uniform3fv(loc.eye,new Float32Array(eye));gl.bindBuffer(gl.ARRAY_BUFFER,mesh.vbo);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.ibo);gl.enableVertexAttribArray(loc.p);gl.enableVertexAttribArray(loc.n);gl.enableVertexAttribArray(loc.c);gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,36,0);gl.vertexAttribPointer(loc.n,3,gl.FLOAT,false,36,12);gl.vertexAttribPointer(loc.c,3,gl.FLOAT,false,36,24);gl.drawElements(gl.TRIANGLES,mesh.idx.length,gl.UNSIGNED_SHORT,0);}}
+ else if(fallback2d){const ctx=fallback2d;ctx.clearRect(0,0,w,h);const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#fff4fb');bg.addColorStop(1,'#ebdfff');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);let edges=[];paths.forEach(path=>{const xy=path.points.map(p=>M.project(pv,p));for(let i=0;i<xy.length-(path.closed?0:1);i++){const a=xy[i],b=xy[(i+1)%xy.length];if(a&&b)edges.push({a,b,color:path.color,z:(a[2]+b[2])/2});}});edges.sort((a,b)=>b.z-a.z);edges.forEach(e=>{ctx.beginPath();ctx.strokeStyle=`rgb(${e.color.map(v=>Math.round(v*255)).join(',')})`;ctx.lineWidth=12;ctx.lineCap='round';ctx.moveTo((e.a[0]*.5+.5)*w,(1-e.a[1])*.5*h);ctx.lineTo((e.b[0]*.5+.5)*w,(1-e.b[1])*.5*h);ctx.stroke();});}
+ if(miniVisible&&paths.length){const now=performance.now();if(now-lastProjection>100){renderProjection(pv);lastProjection=now;}}
+ byId('k3-viewport-label').textContent=scene==='network'?'Click spheres to edit graph':scene==='landscape'?'Height = probability':scene==='crossing'?'Depth determines over/under':'True 3D shape · viewpoint changes diagram';
+}
+function frame(){animationId=0;if(document.hidden)return;if(sceneDirty)buildScene();if(spin){yaw+=.004;dirty=true;}if(dirty){render();dirty=false;}if(spin)setDirty();}
+function renderProjection(pv){const r=projection.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.floor(r.width*dpr)),h=Math.max(1,Math.floor(r.height*dpr));if(projection.width!==w||projection.height!==h){projection.width=w;projection.height=h;}const ctx=projection.getContext('2d');ctx.fillStyle='#fff8fe';ctx.fillRect(0,0,w,h);
+ let e=[],p2=paths.map(path=>path.points.map(p=>M.project(pv,p)));paths.forEach((path,k)=>{const xy=p2[k],n=xy.length;for(let i=0;i<n-(path.closed?0:1);i++){const a=xy[i],b=xy[(i+1)%n];if(a&&b)e.push({a,b,z:(a[2]+b[2])/2,color:path.color});}});
+ e.sort((a,b)=>b.z-a.z);for(const edge of e){const a=edge.a,b=edge.b;ctx.beginPath();ctx.moveTo((a[0]*.5+.5)*w,(1-a[1])*.5*h);ctx.lineTo((b[0]*.5+.5)*w,(1-b[1])*.5*h);ctx.strokeStyle='#fff8fe';ctx.lineWidth=Math.max(5,w*.028);ctx.lineCap='round';ctx.stroke();ctx.strokeStyle=`rgb(${edge.color.map(x=>Math.round(x*255)).join(',')})`;ctx.lineWidth=Math.max(2.6,w*.018);ctx.stroke();}
+ // A generic direction may have more apparent crossings than the minimum for this knot.
+ const pairs=[];for(let k=0;k<p2.length;k++){const path=paths[k],xy=p2[k];for(let i=0;i<xy.length-(path.closed?0:1);i++){const a=xy[i],b=xy[(i+1)%xy.length];if(a&&b)pairs.push({a,b,i,n:xy.length,k,closed:path.closed});}}
+ let count=0;for(let i=0;i<pairs.length;i++){const A=pairs[i];for(let j=i+1;j<pairs.length;j++){const B=pairs[j];if(A.k===B.k&&(Math.abs(A.i-B.i)<3||(A.closed&&Math.abs(A.i-B.i)>A.n-3)))continue;const ax=A.a[0],ay=A.a[1],bx=A.b[0]-ax,by=A.b[1]-ay,cx=B.a[0]-ax,cy=B.a[1]-ay,dx=B.b[0]-B.a[0],dy=B.b[1]-B.a[1],den=bx*dy-by*dx;if(Math.abs(den)<1e-7)continue;const t=(cx*dy-cy*dx)/den,u=(cx*by-cy*bx)/den;if(t>.01&&t<.99&&u>.01&&u<.99)count++;}}
+ byId('k3-proj-caption').textContent=`≈ ${count} apparent crossings · angle-dependent`;
+}
+function pick(x,y){const {pv}=cam(),rect=view.getBoundingClientRect(),W=rect.width,H=rect.height;const screen=p=>{const a=M.project(pv,p);return a?[(a[0]+1)*W/2,(1-a[1])*H/2,a[2]]:null;};
+ if(scene==='network'){if(division){byId('k3-announcement').textContent='Return to graph before editing constraints.';return;}let best=-1,dist=32;gridPositions.forEach((p,i)=>{const a=screen(p);if(!a)return;const dd=Math.hypot(a[0]-x,a[1]-y);if(dd<dist){dist=dd;best=i;}});if(best<0)return;if(selection===null){selection=best;byId('k3-announcement').textContent=`Selected plasmid ${best+1}; click a second sphere.`;buildScene();byId('k3-warning').innerHTML=`<strong>Plasmid ${best+1} selected.</strong> Click a second sphere to toggle their candidate edge.`;setDirty();return;}
+ if(selection===best){selection=null;buildScene();panelContent();setDirty();return;}
+ const a=Math.min(selection,best),b=Math.max(selection,best),idx=graphState.edges.findIndex(([u,v])=>u===a&&v===b);selection=null;
+ if(idx>=0){graphState.edges.splice(idx,1);byId('k3-announcement').textContent=`Removed candidate edge ${a+1}–${b+1}.`;}else if(graphState.edges.length<MAX_EDGES){graphState.edges.push([a,b]);byId('k3-announcement').textContent=`Added candidate edge ${a+1}–${b+1}.`;}else{byId('k3-announcement').textContent=`Maximum ${MAX_EDGES} edges permitted for exact enumeration.`;}
+ graphState.preset='custom';byId('graph-preset').value='none';updateModel();return;}
+ if(scene==='landscape'){let best=null,dist=25;for(let n=1;n<=8;n++)for(let k=0;k<=20;k++){const q=k/20,p=forestLoss(n,q),coord=[(q-.5)*4.3,-.9+p*5.2+.04,(n-4.5)*.58],a=screen(coord);if(!a)continue;const dd=Math.hypot(a[0]-x,a[1]-y);if(dd<dist){dist=dd;best={n,q};}}if(best){landN=best.n;landQ=best.q;sceneDirty=true;buildScene();panelContent();setDirty();byId('k3-announcement').textContent=`n ${landN}, q ${landQ.toFixed(2)}, loss ${(forestLoss(landN,landQ)*100).toFixed(2)} percent.`;}}
+}
+function download(name,blob){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1400);}
+function exportObj(){if(!mesh)return;const v=mesh.verts,idx=mesh.idx;let lines=['# Knot Lab 3D — educational mesh; units arbitrary',`o ${scene}`];for(let i=0;i<v.length;i+=9)lines.push(`v ${v[i].toFixed(6)} ${v[i+1].toFixed(6)} ${v[i+2].toFixed(6)}`);for(let i=0;i<idx.length;i+=3)lines.push(`f ${idx[i]+1} ${idx[i+1]+1} ${idx[i+2]+1}`);download(`knotlab-${scene}.obj`,new Blob([lines.join('\n')+'\n'],{type:'text/plain'}));}
+const canvasPointers=new Map();let downX=0,downY=0,moved=false,pinchLast=0;
+view.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;view.setPointerCapture(e.pointerId);canvasPointers.set(e.pointerId,[e.clientX,e.clientY]);if(canvasPointers.size===1){downX=e.clientX;downY=e.clientY;moved=false;}if(canvasPointers.size===2){const pts=[...canvasPointers.values()];pinchLast=Math.hypot(pts[0][0]-pts[1][0],pts[0][1]-pts[1][1]);}});
+view.addEventListener('pointermove',e=>{if(!canvasPointers.has(e.pointerId))return;const old=canvasPointers.get(e.pointerId),dx=e.clientX-old[0],dy=e.clientY-old[1];canvasPointers.set(e.pointerId,[e.clientX,e.clientY]);if(Math.hypot(e.clientX-downX,e.clientY-downY)>5)moved=true;
+ if(canvasPointers.size===2){const pts=[...canvasPointers.values()],d=Math.hypot(pts[0][0]-pts[1][0],pts[0][1]-pts[1][1]);if(pinchLast>0)radius=Math.min(18,Math.max(3,radius*pinchLast/d));pinchLast=d;}
+ else{yaw+=dx*.009;pitch=Math.max(-1.4,Math.min(1.4,pitch+dy*.009));}setDirty();});
+function endPointer(e){if(!canvasPointers.has(e.pointerId))return;canvasPointers.delete(e.pointerId);if(!moved&&canvasPointers.size===0){const rect=view.getBoundingClientRect();pick(e.clientX-rect.left,e.clientY-rect.top);}pinchLast=0;}
+view.addEventListener('pointerup',endPointer);view.addEventListener('pointercancel',endPointer);
+view.addEventListener('wheel',e=>{e.preventDefault();radius=Math.max(3,Math.min(18,radius*Math.exp(e.deltaY*.0011)));setDirty();},{passive:false});
+view.addEventListener('dblclick',e=>{e.preventDefault();defaultCamera(scene);setDirty();});
+view.addEventListener('keydown',e=>{let ok=true;if(e.key==='ArrowLeft')yaw-=.13;else if(e.key==='ArrowRight')yaw+=.13;else if(e.key==='ArrowUp')pitch=Math.min(1.4,pitch+.13);else if(e.key==='ArrowDown')pitch=Math.max(-1.4,pitch-.13);else if(e.key==='+'||e.key==='=')radius=Math.max(3,radius*.9);else if(e.key==='-')radius=Math.min(18,radius*1.1);else if(e.key==='0')defaultCamera(scene);else ok=false;if(ok){e.preventDefault();setDirty();}});
+byId('k3-scene-select').innerHTML=Object.entries(SCENES).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+byId('k3-scene-select').addEventListener('change',e=>setScene(e.target.value));
+byId('k3-scene-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-k3-scene]');if(b)setScene(b.dataset.k3Scene);});
+byId('k3-context-controls').addEventListener('input',e=>{const id=e.target.id;if(id==='k3-gap')gap=Number(e.target.value)/100;if(id==='k3-move')move=Number(e.target.value)/100;if(id==='k3-landn')landN=Number(e.target.value);if(id==='k3-landq')landQ=Number(e.target.value)/100;
+ if(id==='k3-phase')divPhase=Number(e.target.value)/100;sceneDirty=true;buildScene();panelContent();setDirty();});
+byId('k3-context-controls').addEventListener('click',e=>{const b=e.target.closest('[data-k3-action]');if(!b)return;const action=b.dataset.k3Action;
+ if(action==='flip')reverse=!reverse;if(action==='reverse')reverse=!reverse;if(action==='moveback')move=scene==='move3'?.05:0;if(action==='moveafter')move=1;if(action==='enzyme')setScene(scene==='dna'?'decatenated':'dna');if(action==='divide')sampleDivision();if(action==='resetdivision'){division=null;divPhase=0;}if(action==='unselect')selection=null;if(action==='chain'){graphState.edges=makePreset(graphState.n,'chain');graphState.preset='chain';byId('graph-preset').value='chain';updateModel();}sceneDirty=true;buildScene();panelContent();setDirty();});
+byId('k3-front').addEventListener('click',()=>{yaw=0;pitch=0;setDirty();});byId('k3-side').addEventListener('click',()=>{yaw=Math.PI/2;pitch=.06;setDirty();});byId('k3-home').addEventListener('click',()=>{defaultCamera(scene);setDirty();});
+byId('k3-spin').addEventListener('click',()=>{spin=!spin;byId('k3-spin').setAttribute('aria-pressed',String(spin));byId('k3-spin').textContent=spin?'■ Pause rotation':'▶ Auto rotate';setDirty();});
+byId('k3-dna').addEventListener('click',()=>{dna=!dna;sceneDirty=true;buildScene();panelContent();setDirty();});
+byId('k3-projection-toggle').addEventListener('click',()=>{miniVisible=!miniVisible;byId('k3-projection-toggle').setAttribute('aria-pressed',String(miniVisible));byId('k3-mini').classList.toggle('visible',miniVisible&&paths.length>0);lastProjection=0;setDirty();});
+byId('k3-png').addEventListener('click',()=>{render();const out=document.createElement('canvas');out.width=view.width;out.height=view.height;const ctx=out.getContext('2d');const bg=ctx.createLinearGradient(0,0,out.width,out.height);bg.addColorStop(0,'#fff5fc');bg.addColorStop(1,'#ebdeff');ctx.fillStyle=bg;ctx.fillRect(0,0,out.width,out.height);ctx.drawImage(view,0,0);out.toBlob(blob=>{if(blob)download(`knotlab-${scene}-3d.png`,blob);},'image/png');});byId('k3-obj').addEventListener('click',exportObj);
+function updateMini(){byId('k3-mini').classList.toggle('visible',miniVisible&&paths.length>0);}
+const oldSetScene=setScene;setScene=function(next,reset=true){oldSetScene(next,reset);updateMini();};
+const oldShowLesson=showLesson;showLesson=function(id){oldShowLesson(id);setActiveModule(id);};
+// Make existing graph controls synchronize the new 3D graph immediately, not only on navigation.
+const oldUpdateModel=updateModel;updateModel=function(){oldUpdateModel();if(scene==='network'){division=null;divPhase=0;sceneDirty=true;buildScene();panelContent();setDirty();}};
+window.Knot3D={activate:setActiveModule,refreshGraph:()=>{if(scene==='network'){sceneDirty=true;buildScene();panelContent();setDirty();}},state:()=>({scene,module:activeModule,webgl:!!gl})};
+activateRenderer();setActiveModule((location.hash||'#welcome').slice(1));
+try{const observer=new ResizeObserver(()=>setDirty());observer.observe(view);}catch(_){window.addEventListener('resize',setDirty);}
+window.addEventListener('visibilitychange',()=>{if(!document.hidden)setDirty();});
+})();
+
+</script>
+<!-- BUILD: pink-purple 3D GitHub-safe version 2026-12-11 -->
+</body>
+</html>
