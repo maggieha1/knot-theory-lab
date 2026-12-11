@@ -1,4 +1,4 @@
-# Knot Lab 3D — Pink & Purple Edition
+# Knot Lab 3D 
 
 **An interactive, calculus-first introduction to knot theory and mathematical biology.**
 
