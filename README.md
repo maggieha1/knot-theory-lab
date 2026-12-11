@@ -77,18 +77,18 @@ If the issue persists, share the [live site URL](https://maggieha1.github.io/kno
 
 In Module 7, plasmid copies are represented by vertices of a graph. Candidate unresolved connections are edges. Each edge resolves independently with probability `q`. Under the **explicit modeling assumption** that each remaining connected component segregates as one unit and independently chooses either daughter with probability `1/2`, the probability that a **specified daughter** receives no plasmid is
 
-\[
+$
 P_{\mathrm{loss}}(q)
 = \sum_{F\subseteq E} q^{|E|-|F|}(1-q)^{|F|}\,2^{-c(F)},
-\]
+$
 
 where `F` is the set of unresolved edges and `c(F)` is the number of connected components of the resulting graph, including isolated vertices.
 
 For a chain graph of `n` plasmid copies, this becomes
 
-\[
+$
 P_{\mathrm{loss}}(n,q)=2^{-n}(2-q)^{n-1}.
-\]
+$
 
 These expressions describe **a specified daughter's loss probability**. In the model with at least one initial plasmid copy, the event that **at least one daughter** receives no plasmid has twice this probability. The distinction matters when comparing a model with experimental observations.
 
